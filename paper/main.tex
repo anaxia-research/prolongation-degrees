@@ -1,0 +1,767 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,amsmath}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{introthm}{Theorem}
+\newtheorem{introcor}[introthm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\ind}[1]{[\,#1\,]}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\lc}{lc}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\length}{length}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\inn}{in}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\hypersetup{pdftitle={Degrees of Prolongation Varieties of Monomial and Weighted Homogeneous Planar Systems},pdfauthor={Deep Bhattacharjee}}
+
+\begin{document}
+
+\title[Degrees of prolongation varieties of planar systems]{Degrees of Prolongation Varieties of Monomial and Weighted Homogeneous Planar Systems}
+
+\author{Deep Bhattacharjee}
+\address{Formerly, Electro-Gravitational Space Propulsion Laboratory (EGSPL),\newline Bhubaneswar, Odisha 751030, India\newline
+Formerly, University of Calcutta (Heramba Chandra College),\newline 23/49 Gariahat Road, Golpark, Kolkata 700029, West Bengal, India}
+\email{d.bhattacharjee@erl-forschung.de}
+\email{itsdeep@live.com}
+\email{egspl@proton.me}
+\urladdr{https://orcid.org/0000-0003-0466-750X}
+\urladdr{https://github.com/creelie}
+\thanks{Corresponding author: Deep Bhattacharjee, \href{mailto:d.bhattacharjee@erl-forschung.de}{d.bhattacharjee@erl-forschung.de}; ORCID \href{https://orcid.org/0000-0003-0466-750X}{\mbox{0000-0003-0466-750X}}. For the code and data: \href{mailto:egspl@proton.me}{egspl@proton.me} (GitHub: creelie).}
+
+\subjclass[2020]{12H05, 14N10, 14H50, 13D40, 26C10, 14C17}
+\keywords{prolongation variety, geometric degree, differential algebra, weighted B\'ezout theorem, interlacing zeros, quasi-polynomial}
+
+\begin{abstract}
+For the differential system $x_1'=x_2^p$, $x_2'=x_1^q$ with $p,q\ge1$ we compute the degree of every prolongation variety $X_m$; for $(p,q)\ne(1,1)$ it is a quadratic quasi-polynomial in $m$ with period $\lcm(p+1,q+1)$. This proves the two formulas proposed by Pogudin, gives the quasi-polynomial he asked for when $(p,q)=(2,3)$, and proves Puddu's conjecture. Towards Pogudin's question whether $\deg X_m$ is always a quasi-polynomial, we show that for a planar weighted homogeneous system with coprime components $\deg X_m$ is a weighted B\'ezout number minus local terms that are read off from the vanishing Taylor coefficients of the solutions through the points at infinity; hence it is a quasi-polynomial whenever these vanishing patterns are eventually periodic. In $n$ variables $\deg X_m\le(1+(m+1)(d-1))^n$, with an explicit criterion for equality, and the systems $x_1'=x_1^2$, $x_2'=c\,x_1x_2$ show that the quasi-polynomial is reached only for large $m$ and is not determined by any fixed number of its first values.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $K$ be an algebraically closed field of characteristic zero, regarded as a differential field with the zero derivation, and let $f_1,\dots,f_\ell$ be differential polynomials in $x_1,\dots,x_n$. The $m$-th prolongation of the system $f_1=\dots=f_\ell=0$ is the affine variety
+\[
+X_m=V\bigl(f_i^{(h)}:1\le i\le\ell,\ 0\le h\le m\bigr),
+\]
+cut out by the equations and their first $m$ derivatives in the finitely many jet coordinates that occur \cite{Ritt,Pog25}. Prolongations are the finite-dimensional shadows of the differential system, and their dimension, components and degree govern the cost of methods that truncate a differential problem at a finite order. Pogudin \cite[Section~2]{Pog25} singled out the case of a polynomial dynamical system $x'=P(x)$. Here $X_m$ is irreducible of dimension $n$ for every $m$, so the only invariant left to determine is its degree.\footnote{The degree of an irreducible affine variety of dimension $d$ is the number of points in which a generic affine linear subspace of codimension $d$ meets it \cite[Lecture~18]{Har92}. For $X_m$ it depends on the embedding by jet coordinates, not only on the abstract variety.}
+
+Already for $n=2$ the answer is not obvious. For the systems
+\[
+F_1:\ x_1'=x_2^2,\ x_2'=x_1^2,\qquad F_2:\ x_1'=x_2^3,\ x_2'=x_1^3,
+\]
+Pogudin computed $\deg X_m$ for $m\le10$ and proposed
+\begin{equation}\label{eq:pogudin}
+\deg X_m(F_1)=(m+2)^2-2\,\ind{m\equiv1\ (3)},\qquad
+\deg X_m(F_2)=(2m+3)^2-8\,\ind{m\equiv1,2\ (4)},
+\end{equation}
+asking for a proof (Question~6 of \cite{Pog25}). He also asked whether, for a polynomial dynamical system, $\deg X_m$ is ``always a quasi-polynomial in $m$'' and how it depends on the system (Question~7), and, for
+\[
+F_3:\ x_1'=x_2^2,\ x_2'=x_1^3,
+\]
+listed the values $6,11,26,46,66,91,121,156,196$ and asked what the quasi-polynomial would be. Upper bounds for $F_1$ were found by Jeronimo and by Falkensteiner and Sendra.\footnote{Both are reported in \cite[Section~2]{Pog25} as personal communications.} Lanciano \cite{Lan26} proved $\deg X_1\le(\deg X_0)^2$ for systems with a smooth irreducible zero set and a prime defining ideal, which gives $16$ for $F_1$ against the true value $7$. Puddu \cite{Pud26} proved the first formula in \eqref{eq:pogudin} by reducing it to the coprimality of two families of integer polynomials, which he obtained from the interlacing of their roots, and conjectured for $x_1'=x_2^n$, $x_2'=x_1^n$ the formula $\deg X_m=((n-1)m+n)^2-2(n-1)r(n-r)$, where $m\equiv r\pmod{n+1}$ \cite[Conjecture~4.1]{Pud26}.
+
+We settle these questions for the whole two-parameter family
+\[
+F_{p,q}:\qquad x_1'=x_2^{\,p},\qquad x_2'=x_1^{\,q}\qquad(p,q\ge1).
+\]
+
+\begin{introthm}\label{thm:main}
+Let $p,q\ge1$, put $c=pq-1$, and for $m\ge0$ let $r\in\{0,\dots,p\}$ and $s\in\{0,\dots,q\}$ be the residues of $m$ modulo $p+1$ and $q+1$. Then
+\[
+\deg X_m(F_{p,q})=\frac{\bigl(p(q+1)+mc\bigr)\bigl(q(p+1)+mc\bigr)}{(p+1)(q+1)}-c\left(\frac{r(p-r)}{p+1}+\frac{s(q-s)}{q+1}\right).
+\]
+\end{introthm}
+
+The first term is a weighted B\'ezout number and the bracket records two points at infinity, one on each coordinate axis, at which the generic linear section of $X_m$ escapes to infinity; Figure~\ref{fig:monomial} shows the bracket for $(p,q)=(3,4)$. For $m=0$ the formula gives $pq$, the degree of the graph of $(x_2^p,x_1^q)$. For $p=1$ the term $r(p-r)$ vanishes, and for $p=q=1$ the formula gives $1$, as it must for the linear system.
+
+\begin{introcor}\label{cor:pogudin}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item Both formulas \eqref{eq:pogudin} hold for every $m\ge0$. More generally, for $p=q=n\ge1$ one has $\deg X_m=((n-1)m+n)^2-2(n-1)r(n-r)$ with $r\equiv m\pmod{n+1}$, which is Puddu's conjecture.
+\item For $F_3$, with $r\equiv m\pmod3$ and $s\equiv m\pmod4$,
+\[
+\deg X_m(F_3)=\frac{(5m+8)(5m+9)-20\,r(2-r)-15\,s(3-s)}{12},
+\]
+which gives $6,11,26,46,66,91,121,156,196,236,281,\dots$ for $m=0,1,2,\dots$.
+\item For $(p,q)\ne(1,1)$ the sequence $\deg X_m(F_{p,q})$ is a quasi-polynomial of degree two in $m$ whose coefficients of $m^2$ and $m$ are constant, the first being $(pq-1)^2/\bigl((p+1)(q+1)\bigr)$, and whose constant term is periodic with period $\lcm(p+1,q+1)$.
+\end{enumerate}
+\end{introcor}
+
+The prolongation $X_m$ is the graph of the map $(a,b)\mapsto(A_l(a,b),B_l(a,b))_{1\le l\le m+1}$, where $A_l$ and $B_l$ are the iterates of $a$ and $b$ under the derivation $D=b^p\partial_a+a^q\partial_b$ (Lemma~\ref{lem:graph}). The second ingredient of the proof, which is of independent interest, describes their common factor; for $p=q$ it is the gcd statement of \cite[Conjecture~4.1]{Pud26}.
+
+\begin{introthm}\label{thm:gcd}
+Let $p,q\ge1$ and $l\ge1$, and let $r\in\{0,\dots,p\}$, $s\in\{0,\dots,q\}$ be the residues of $l-1$ modulo $p+1$ and $q+1$. Every common zero of $A_l$ and $B_l$ in $K^2$ lies on the coordinate axes, and
+\[
+\gcd(A_l,B_l)=a^{(q-s)\ind{s\ge1}}\,b^{(p-r)\ind{r\ge1}}.
+\]
+\end{introthm}
+
+\subsection*{Question 7}
+The method behind Theorem~\ref{thm:main} applies to every planar system $x'=f(x)$ whose right-hand side is weighted homogeneous. Give $a$ and $b$ coprime weights $\alpha,\beta\ge1$, let $f_1$ and $f_2$ be weighted homogeneous of weights $\alpha+\delta$ and $\beta+\delta$ with $\delta>|\alpha-\beta|$, and write $D=f_1\partial_a+f_2\partial_b$, $A_l=D^l(a)$, $B_l=D^l(b)$. For a point $\xi$ of the weighted projective line $\PP(\alpha,\beta)$ and a point $(a_0,b_0)$ over it, the values $A_i(a_0,b_0)$ and $B_i(a_0,b_0)$ are, up to factorials, the Taylor coefficients at $t=0$ of the solution through $(a_0,b_0)$, and whether they vanish depends only on $\xi$. We call
+\[
+S_a(\xi)=\{i\ge0:A_i(\xi)\ne0\},\qquad S_b(\xi)=\{i\ge0:B_i(\xi)\ne0\}
+\]
+its Taylor supports. The common zeros of $A_l$ and $B_l$ in $\PP(\alpha,\beta)$ are the points with $l\notin S_a(\xi)\cup S_b(\xi)$.
+
+\begin{introthm}\label{thm:wh}
+In this situation assume that $f_1$ and $f_2$ are coprime and that no $A_l$ or $B_l$ vanishes. Then, with $l=m+1$,
+\[
+\deg X_m=\frac{(\alpha+l\delta)(\beta+l\delta)}{\alpha\beta}-\sum_{\xi}\frac{\ell_\xi(l)}{\varepsilon_\xi},
+\]
+where $\xi$ runs over the finitely many common zeros of $A_l$ and $B_l$ in $\PP(\alpha,\beta)$, $\varepsilon_\xi\in\{1,\alpha,\beta\}$ is the order of the stabiliser of $\xi$, and $\ell_\xi(l)\ge1$ is an explicit function of the four gaps of $S_a(\xi)$ and $S_b(\xi)$ next to $l$ (Theorem~\ref{thm:lacunae}). In particular $\deg X_m$ is at most the weighted B\'ezout number, with equality exactly when $A_{m+1}$ and $B_{m+1}$ have no common zero other than $0$, and $\deg X_m$ is eventually a quasi-polynomial of degree two in $m$ whenever only finitely many points $\xi$ occur and their Taylor supports are eventually periodic.
+\end{introthm}
+
+For $F_{p,q}$ with $p,q\ge2$ only the two axis points occur, their Taylor supports are residue classes, and Theorem~\ref{thm:wh} returns Theorem~\ref{thm:main}. The next result describes the dependence on the system in general.
+
+\begin{introthm}\label{thm:q7}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Let $x'=f(x)$ be a polynomial dynamical system in $n$ variables with $\max_i\deg f_i=d\ge2$. Then $\deg X_m\le\bigl(1+(m+1)(d-1)\bigr)^n$, with equality if and only if the components of degree $1+(m+1)(d-1)$ of the $(m+1)$-st iterates of $x_1,\dots,x_n$ under $\sum_if_i\partial_{x_i}$ have no common zero in $\PP^{n-1}$. Equality holds for every $m$ when $f$ is very general of degree $d$.
+\item For $c\in K$ and the system $x_1'=x_1^2$, $x_2'=c\,x_1x_2$,
+\[
+\deg X_m=\begin{cases}2m+3,& c\notin\{0,-1,-2,\dots\},\\ m+2+\min(m+1,k),& c=-k,\ k\in\Z_{\ge0}.\end{cases}
+\]
+\end{enumerate}
+\end{introthm}
+
+By (b), for every $k\ge1$ the systems with $c=-k$ and $c=1$ have the same degrees for $m<k$ and different ones for $m\ge k$, so no fixed number of first values determines the quasi-polynomial, even among homogeneous quadratic planar systems, and for $k\ge2$ the degree is a quasi-polynomial only for $m\ge k-1$. Theorems~\ref{thm:wh} and~\ref{thm:q7} do not settle Question~7 in general: what remains for planar weighted homogeneous systems is a statement of Skolem type about the Taylor supports, and we state it precisely in Remark~\ref{rem:open}.
+
+\subsection*{Method}
+Theorem~\ref{thm:main} is proved in three steps. First, $D$ is homogeneous for the weights $\wt a=(p+1)/g$, $\wt b=(q+1)/g$ with $g=\gcd(p+1,q+1)$, and a generic linear section of $X_m$ is the zero set of $A_{m+1}+U$ and $B_{m+1}+V$ with $U,V$ of lower or equal weight. In the weighted projective plane the two curves meet in a number of points given by their Hilbert series, and the affine count is that number minus the intersection multiplicities at infinity (Section~\ref{sec:bezout}). Second, Theorem~\ref{thm:gcd} shows that the only possible points at infinity are the two axis points. We prove it by transporting $A_l$ and $B_l$ to a real arc of the curve $u^{p+1}+v^{q+1}=1$, where they become successive derivatives along a flow, and by showing that their zeros on the arc interlace at every order (Section~\ref{sec:interlacing}). Third, at each axis point both curves have a Newton polygon with a single edge, which gives the multiplicities $c\,r(p-r)/g$ and $c\,s(q-s)/g$ (Section~\ref{sec:local}). For $p=1$ the iterate $B_m$ has the same weight as $A_{m+1}$; since $D(a)=b$, it is equal to $A_{m+1}$, and the three steps go through with small changes.
+
+For Theorem~\ref{thm:wh} the first step is the same, and the local multiplicity at a point at infinity is computed from Newton polygons whose vertices are given by the orders of vanishing of the iterates at that point. Along a solution through a point that is not invariant these orders are the gaps of the Taylor supports (Lemma~\ref{lem:orders}), which makes the polygons explicit (Section~\ref{sec:q7}).
+
+For $p=q$ the jets are homogeneous, the two points at infinity are exchanged by the symmetry $a\leftrightarrow b$, and the real arc is the curve of the squigonometric functions of van Lith \cite{vL25}.\footnote{For $p=q=n$ the flow of Section~\ref{sec:interlacing}, rescaled by $n+1$, is $u'=v^n$, $v'=-u^n$ on $u^{n+1}+v^{n+1}=1$; for general $p,q$ the arc is of the kind studied for generalised trigonometric functions \cite{EGL12}.} Puddu indicated in \cite[Section~4]{Pud26} that the multiplicity at each axis point should be $(n-1)r(n-r)$, and a proof outline for $p=q$ along these lines was posted on 5 November 2026 in a public issue of a formalisation project.\footnote{Issue \#26996 of the repository \url{https://github.com/the-omega-institute/trureturing}, which records the outline and no formal proof.} When $p\neq q$ the jets are only weighted homogeneous, the two axis points carry different multiplicities, and the relation between $A_l$ and $B_l$ on the arc is no longer a reflection; Sections~\ref{sec:bezout}--\ref{sec:local} treat the general case directly and contain the case $p=q$.
+
+Exact formulas that pin down, for a whole family, a count first known from computation are also the subject of the author's earlier work on Lehmer's totient problem \cite{BhaLehmer}, on class groups of small exponent \cite{BhaClass} and on Tate--Shafarevich groups \cite{BhaBSD}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.315\textwidth]{figures/loss.pdf}\hfill
+\includegraphics[width=0.315\textwidth]{figures/interlace.pdf}\hfill
+\includegraphics[width=0.315\textwidth]{figures/newton.pdf}
+\caption{Left: the loss $c\bigl(r(p-r)/(p+1)+s(q-s)/(q+1)\bigr)$ in Theorem~\ref{thm:main} for $(p,q)=(3,4)$, $c=11$, over the residues $r$ of $m$ modulo $4$ and $s$ modulo $5$; it vanishes exactly when $r\in\{0,p\}$ and $s\in\{0,q\}$. Middle: the zeros in $(0,1)$ of the polynomials $F_l$ (filled) and $G_l$ (open) of \eqref{eq:phipsi} for $(p,q)=(2,3)$ and $l=3,\dots,9$, plotted against $x=u^3$; they interlace at every order (Theorem~\ref{thm:interlace}). Right: the terms $Z^eb^j$ of $f$ (open circles) and $g$ (squares) at the point $[0:1:0]$ for $(p,q)=(2,3)$ and $m=4$, so that $\lambda=2$, $r=1$, $\delta=5$; all lie on or above the edges from $(0,1)$ to $(4,0)$ and from $(0,2)$ to $(5,0)$, and the intersection multiplicity is $1\cdot5=5$ (Proposition~\ref{prop:local}).}
+\label{fig:monomial}
+\end{figure}
+
+\subsection*{Organisation}
+Section~\ref{sec:jets} sets up the jets and their weights. Section~\ref{sec:interlacing} proves Theorem~\ref{thm:gcd}. Section~\ref{sec:bezout} reduces the degree to local intersection numbers at infinity for any planar weighted homogeneous system, Section~\ref{sec:local} computes them for $F_{p,q}$, and Section~\ref{sec:proof} completes the proofs of Theorem~\ref{thm:main} and Corollary~\ref{cor:pogudin}. Section~\ref{sec:q7} proves Theorems~\ref{thm:wh} and~\ref{thm:q7} and discusses what remains of Question~7. No proof relies on a computer; the values in Corollary~\ref{cor:pogudin}(ii) agree with those listed in \cite{Pog25}, and the computations mentioned in Section~\ref{sec:q7} serve only as evidence.
+
+\section{The jets and their weights}\label{sec:jets}
+
+We first record two facts that hold for every polynomial dynamical system. Let $f_1,\dots,f_n\in K[y_1,\dots,y_n]$, let $D=\sum_if_i\,\partial/\partial y_i$, and consider the system $x_i'=f_i(x_1,\dots,x_n)$.
+
+\begin{lemma}\label{lem:graph}
+For every $m\ge0$ the ideal generated by the derivatives of order at most $m$ of $x_i'-f_i(x)$, $1\le i\le n$, equals the ideal generated by $x_i^{(l)}-(D^ly_i)(x)$, $1\le i\le n$, $1\le l\le m+1$. Hence $X_m\subset\A^{n(m+2)}$ is the graph of $y\mapsto(D^ly_i(y))_{i\le n,\,1\le l\le m+1}$, and $X_m\cong\A^n$.
+\end{lemma}
+
+\begin{proof}
+Write $I_h$ for the ideal generated by the derivatives of order at most $h$ of the $x_i'-f_i(x)$, and $J_h$ for the ideal generated by $x_i^{(l)}-(D^ly_i)(x)$, $l\le h+1$; thus $J_0=I_0$. For $g\in K[x_1,\dots,x_n]$ the chain rule gives $g'=\sum_ig_{x_i}x_i'\equiv(Dg)(x)$ modulo $J_0$. Applied to the generators of $J_{h-1}$, this shows $J_{h-1}'\subseteq J_h$, since $(x_i^{(l)}-D^ly_i)'\equiv x_i^{(l+1)}-D^{l+1}y_i$ modulo $J_0$. Applied repeatedly to $g$, it gives $g^{(h)}\equiv(D^hg)(x)$ modulo $J_{h-1}$. With $g=f_i$, and since $D^{h+1}y_i=D^h(f_i)$, we get
+\[
+\bigl(x_i'-f_i(x)\bigr)^{(h)}\equiv x_i^{(h+1)}-(D^{h+1}y_i)(x)\qquad\text{modulo }J_{h-1}.
+\]
+Hence $I_h\subseteq J_h$, and by induction on $h$ also $J_h\subseteq I_h+J_{h-1}\subseteq I_h$.
+\end{proof}
+
+Let $V_m\subset K[y]$ be the span of $1$ and of the $D^ly_i$ with $i\le n$ and $0\le l\le m$.
+
+\begin{lemma}\label{lem:degcount}
+There is a dense open set $\Omega\subset V_m^{\,n}$ such that for $(U_1,\dots,U_n)\in\Omega$ the polynomials $F_i=D^{m+1}y_i+U_i$ satisfy
+\[
+\deg X_m=\dim_K K[y]/(F_1,\dots,F_n),
+\]
+and every common zero of $F_1,\dots,F_n$ is a simple one.
+\end{lemma}
+
+\begin{proof}
+An affine subspace of codimension $n$ is the zero set of $n$ affine linear forms $\lambda_k=c_k+\sum_{i,l\le m+1}u_{kil}x_i^{(l)}$. By Lemma~\ref{lem:graph}, its intersection with $X_m$ is identified with the zero set in $K^n$ of $\lambda_k\bigl((D^ly_i)_{i,l}\bigr)$. If the $n\times n$ matrix $(u_{ki,m+1})$ is invertible, which is an open condition, a linear change of the forms, which does not change their zero set, brings them to $F_i=D^{m+1}y_i+U_i$ with $U_i\in V_m$, and every tuple $(U_i)$ arises. For a generic subspace the intersection consists of $\deg X_m$ points, at each of which it is transversal \cite[Lectures~17 and~18]{Har92}. These conditions depend only on the zero set and define a dense open set of subspaces, so the tuples $(U_i)$ for which they hold form a dense open set $\Omega$.\footnote{The map from subspaces with invertible matrix to tuples $(U_i)$ is a surjective linear projection, hence open.} Since $X_m\cong\A^n$ through $y$, transversality at a point means that $dF_1,\dots,dF_n$ are independent there, that is, the local ring of $K[y]/(F_1,\dots,F_n)$ at the point is $K$.
+\end{proof}
+
+From now on in this section $n=2$, we write $a,b$ for $y_1,y_2$, and we consider $F_{p,q}$: throughout, $p,q\ge1$ are integers, $N=p+1$, $M=q+1$, and for an integer $t$ and a modulus $k$ we write $t\bmod k$ for the residue in $\{0,\dots,k-1\}$. The bracket $\ind{P}$ is $1$ if $P$ holds and $0$ otherwise. On $K[a,b]$ let
+\[
+D=b^p\frac{\partial}{\partial a}+a^q\frac{\partial}{\partial b},\qquad A_l=D^l(a),\qquad B_l=D^l(b)\qquad(l\ge0).
+\]
+For $p=1$ we have $D(a)=b$, hence $A_{l+1}=B_l$ for all $l\ge0$; for $q=1$, likewise $B_{l+1}=A_l$.
+
+\subsection{Weights}
+Let $g=\gcd(N,M)$ and
+\[
+\alpha=\frac{N}{g},\qquad \beta=\frac{M}{g},\qquad \delta=\frac{pq-1}{g},\qquad L=\frac{NM}{g}=N\beta=M\alpha .
+\]
+These are integers ($pq-1=(p+1)(q+1)-N-M$), and $p\beta=\alpha+\delta$, $q\alpha=\beta+\delta$. Give $a$ weight $\alpha$ and $b$ weight $\beta$. Then $D$ raises weights by $\delta$, so $A_l$ and $B_l$ are weighted homogeneous of weights
+\[
+W_A(l)=\alpha+l\delta,\qquad W_B(l)=\beta+l\delta .
+\]
+We have $\delta\ge1$ unless $p=q=1$, and
+\begin{equation}\label{eq:deltabig}
+\delta-|\alpha-\beta|=\frac{pq-1-|p-q|}{g}=\frac{(\min(p,q)-1)(\max(p,q)+1)}{g}\ge0,
+\end{equation}
+with equality exactly when $\min(p,q)=1$. If $p\ge2$, then $\beta-\alpha=(q-p)/g<\delta$, since $\delta-(q-p)/g=(p-1)(q+1)/g$; likewise $\alpha-\beta<\delta$ if $q\ge2$.
+
+On a monomial, $D(a^ib^j)=i\,a^{i-1}b^{j+p}+j\,a^{i+q}b^{j-1}$. Both terms lower $i$ by one modulo $M$ and $j$ by one modulo $N$, and both have nonnegative coefficients. Put
+\[
+\rho_l=(-l)\bmod N,\quad \sigma_l=(1-l)\bmod M,\quad \rho'_l=(1-l)\bmod N,\quad \sigma'_l=(-l)\bmod M .
+\]
+
+\begin{lemma}\label{lem:extreme}
+The coefficients of $A_l$ and $B_l$ are nonnegative integers. Every monomial $a^ib^j$ of $A_l$ has $j\equiv\rho_l\pmod N$ and $i\equiv\sigma_l\pmod M$; every monomial of $B_l$ has $j\equiv\rho'_l$ and $i\equiv\sigma'_l$. Moreover $A_l$ contains a monomial with $b$-exponent exactly $\rho_l$ and one with $a$-exponent exactly $\sigma_l$, and $B_l$ contains a monomial with $b$-exponent $\rho'_l$ and one with $a$-exponent $\sigma'_l$. In particular $A_l\ne0\ne B_l$.
+\end{lemma}
+
+\begin{proof}
+The first two statements follow by induction from $A_0=a$, $B_0=b$ and the formula for $D$. Since no cancellation occurs, the monomials of $D(h)$, for $h$ with nonnegative coefficients, are the monomials of $D(a^ib^j)$ over the monomials $a^ib^j$ of $h$. Let $a^ib^j$ be a monomial of $A_l$ with $j<N$. If $j\ge1$, then $A_{l+1}$ contains $a^{i+q}b^{j-1}$. If $j=0$ then $i\ge1$, since $A_l$ has positive weight, and $A_{l+1}$ contains $a^{i-1}b^{p}$. In both cases $A_{l+1}$ has a monomial with $b$-exponent below $N$, which by the congruence equals $\rho_{l+1}$. The base case is $A_0=a$. The other three statements are proved in the same way.
+\end{proof}
+
+By Lemma~\ref{lem:extreme} the exponents of the monomials of $A_l$ are $j=\rho_l+Nt$ and $i=\sigma_l+Ms$ with $s,t\ge0$, and weighted homogeneity gives $s+t=k_A(l)$, where
+\begin{equation}\label{eq:kA}
+L\,k_A(l)=\alpha+l\delta-\sigma_l\alpha-\rho_l\beta,\qquad L\,k_B(l)=\beta+l\delta-\sigma'_l\alpha-\rho'_l\beta .
+\end{equation}
+Hence
+\begin{equation}\label{eq:binaryform}
+A_l=a^{\sigma_l}b^{\rho_l}\,\Pi^A_l(b^N,a^M),\qquad B_l=a^{\sigma'_l}b^{\rho'_l}\,\Pi^B_l(b^N,a^M),
+\end{equation}
+where $\Pi^A_l(X,Y)$ and $\Pi^B_l(X,Y)$ are binary forms of degrees $k_A(l)$ and $k_B(l)$ with nonnegative integer coefficients, and by the last part of Lemma~\ref{lem:extreme} the coefficients of $X^{k}$ and $Y^{k}$ in each of them are positive.
+
+\begin{lemma}\label{lem:kcount}
+For every $l\ge0$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $k_A(l+1)=k_A(l)-1+\ind{\rho_l\ge1}+\ind{\sigma_l\ge1}$ and $k_B(l+1)=k_B(l)-1+\ind{\rho'_l\ge1}+\ind{\sigma'_l\ge1}$;
+\item $k_A(l)+\ind{\rho_l=p}=k_B(l)+\ind{\sigma'_l=q}$;
+\item $k_A(0)=k_B(0)=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We have $\rho_{l+1}=\rho_l-1$ if $\rho_l\ge1$ and $\rho_{l+1}=p$ if $\rho_l=0$, and similarly for $\sigma$. By \eqref{eq:kA}, $L(k_A(l+1)-k_A(l))=\delta-(\sigma_{l+1}-\sigma_l)\alpha-(\rho_{l+1}-\rho_l)\beta$. If $\rho_l,\sigma_l\ge1$ this is $\delta+\alpha+\beta=L$. If $\sigma_l=0<\rho_l$ it is $\delta-q\alpha+\beta=0$; if $\rho_l=0<\sigma_l$ it is $\delta+\alpha-p\beta=0$; if both vanish it is $\delta-q\alpha-p\beta=-L$. This is (a) for $A$, and $B$ is the same. For (b), note $\rho'_l=\rho_l+1$ if $\rho_l<p$ and $\rho'_l=0$ if $\rho_l=p$, while $\sigma_l=\sigma'_l+1$ if $\sigma'_l<q$ and $\sigma_l=0$ if $\sigma'_l=q$. Then \eqref{eq:kA} gives
+\[
+L\bigl(k_A(l)-k_B(l)\bigr)=\alpha-\beta-(\sigma_l-\sigma'_l)\alpha-(\rho_l-\rho'_l)\beta=L\,\ind{\sigma'_l=q}-L\,\ind{\rho_l=p}.
+\]
+Part (c) holds because $A_0=a$ and $B_0=b$.
+\end{proof}
+
+\section{Interlacing on a real arc}\label{sec:interlacing}
+
+In this section $K=\C$ and $pq\ge2$. For $p=q=1$ the iterates $A_l,B_l$ are $a,b$ in some order, and Theorem~\ref{thm:gcd} holds trivially. Since $A_l,B_l\in\Z[a,b]$, Theorem~\ref{thm:gcd} for $\C$ implies it for every algebraically closed field of characteristic zero: the greatest common divisor of two polynomials with rational coefficients does not change under field extension, and a common zero off the axes would give a common factor other than $a$ and $b$.
+
+\subsection{The arc}
+Consider the real polynomial vector field on $\R^2$
+\[
+\mathcal X=\frac{v^q}{N}\frac{\partial}{\partial u}-\frac{u^p}{M}\frac{\partial}{\partial v},
+\]
+and put $\Phi_l=\mathcal X^l(v)$ and $\Psi_l=\mathcal X^l(u)$. The function $u^N+v^M$ is a first integral, and $\mathcal X$ moves the arc
+\[
+\Gamma=\{(u,v)\in(0,1)^2:\ u^N+v^M=1\}
+\]
+from $(0,1)$ towards $(1,0)$.
+
+\begin{lemma}\label{lem:transport}
+Choose $\kappa\in\C^\times$ with $\kappa^{pq-1}=-1/(MN^p)$, which is possible because $pq\ge2$, and put $\mu=N\kappa^q$. The substitution $a=\kappa v$, $b=\mu u$ carries $A_l$ to $\kappa\Phi_l$ and $B_l$ to $\mu\Psi_l$. In particular $\Phi_l$ and $\Psi_l$ have the same monomials as $A_l$ and $B_l$, with $a\leftrightarrow v$ and $b\leftrightarrow u$.
+\end{lemma}
+
+\begin{proof}
+Let $\tau:\C[a,b]\to\C[u,v]$ be the substitution. Then $\tau\circ D$ and $\mathcal X\circ\tau$ are derivations along $\tau$, and they agree on generators: $\tau(Da)=\mu^pu^p$ and $\mathcal X(\tau a)=-\kappa u^p/M$, which are equal because $\mu^p=N^p\kappa^{pq}=-\kappa/M$; and $\tau(Db)=\kappa^qv^q=\mu v^q/N=\mathcal X(\tau b)$. Hence $\tau(D^lh)=\mathcal X^l(\tau h)$ for all $h$, and $\tau$ maps distinct monomials to nonzero multiples of distinct monomials.
+\end{proof}
+
+By Lemma~\ref{lem:transport} and \eqref{eq:binaryform},
+\[
+\Phi_l=u^{\rho_l}v^{\sigma_l}\,\tilde\Pi^A_l(u^N,v^M),\qquad \Psi_l=u^{\rho'_l}v^{\sigma'_l}\,\tilde\Pi^B_l(u^N,v^M),
+\]
+where $\tilde\Pi^A_l(X,Y)=\kappa^{-1}\kappa^{\sigma_l}\mu^{\rho_l}\,\Pi^A_l(\mu^NX,\kappa^MY)$ and $\tilde\Pi^B_l$ is defined in the same way; these are binary forms of degrees $k_A(l)$ and $k_B(l)$, with real coefficients because $\Phi_l$ and $\Psi_l$ are real, and with nonzero coefficients of $X^k$ and $Y^k$. Parametrise $\Gamma$ by $x=u^N\in(0,1)$, so that $u=x^{1/N}$ and $v=(1-x)^{1/M}$. Then
+\begin{equation}\label{eq:phipsi}
+\varphi_l(x):=\Phi_l|_\Gamma=x^{\rho_l/N}(1-x)^{\sigma_l/M}F_l(x),\qquad \psi_l(x):=\Psi_l|_\Gamma=x^{\rho'_l/N}(1-x)^{\sigma'_l/M}G_l(x),
+\end{equation}
+where $F_l(x)=\tilde\Pi^A_l(x,1-x)$ and $G_l(x)=\tilde\Pi^B_l(x,1-x)$. Thus $\deg F_l\le k_A(l)$, $\deg G_l\le k_B(l)$, and $F_l(0)F_l(1)G_l(0)G_l(1)\neq0$.
+
+\begin{lemma}\label{lem:flow}
+Let $\cU=x^{p/N}(1-x)^{q/M}\,\dfrac{d}{dx}$ on $(0,1)$. Then $\varphi_{l+1}=\cU\varphi_l$ and $\psi_{l+1}=\cU\psi_l$.
+\end{lemma}
+
+\begin{proof}
+For a polynomial $H(u,v)$, the chain rule gives $\cU\bigl(H(x^{1/N},(1-x)^{1/M})\bigr)=H_u\cdot\frac1N(1-x)^{q/M}-H_v\cdot\frac1M x^{p/N}$, because $(p+1)/N=(q+1)/M=1$. On $\Gamma$ this is $(\mathcal XH)|_\Gamma$.
+\end{proof}
+
+Since the factor $x^{p/N}(1-x)^{q/M}$ is positive on $(0,1)$, Rolle's theorem applies to $\cU$ as it does to $d/dx$.
+
+\subsection{Counting zeros}
+For a function $\theta$ on $(0,1)$ let $Z(\theta)$ be its set of zeros.
+
+\begin{proposition}\label{prop:rolle}
+For every $l\ge0$ the polynomial $F_l$ has degree $k_A(l)$ and $k_A(l)$ simple zeros, all in $(0,1)$; the same holds for $G_l$ and $k_B(l)$. Moreover, if
+\[
+E_l=\{0:\rho_l\ge1\}\cup Z(\varphi_l)\cup\{1:\sigma_l\ge1\}\subset[0,1],
+\]
+then $Z(\varphi_{l+1})$ consists of exactly one point strictly between any two consecutive points of $E_l$ and nothing else. The same holds for $\psi_l$ with $E'_l=\{0:\rho'_l\ge1\}\cup Z(\psi_l)\cup\{1:\sigma'_l\ge1\}$.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:phipsi} and $F_l(0)F_l(1)\neq0$, the function $\varphi_l$ extends continuously to $[0,1]$, and it vanishes at $0$ exactly when $\rho_l\ge1$ and at $1$ exactly when $\sigma_l\ge1$. Rolle's theorem, applied between consecutive points of $E_l$, gives
+\[
+|Z(\varphi_{l+1})|\ \ge\ |E_l|-1=|Z(\varphi_l)|-1+\ind{\rho_l\ge1}+\ind{\sigma_l\ge1}.
+\]
+By Lemma~\ref{lem:kcount}(a),(c) and induction, $|Z(\varphi_l)|\ge k_A(l)$ for all $l$. The zeros of $\varphi_l$ in $(0,1)$ are the zeros of $F_l$ there, and $F_l$ is a nonzero polynomial of degree at most $k_A(l)$. Hence $F_l$ has exactly $k_A(l)$ zeros in $(0,1)$, each simple, and no others, and its degree is $k_A(l)$. The inequalities above are therefore equalities, which gives the statement about $E_l$. The argument for $\psi_l$ is the same.
+\end{proof}
+
+\begin{corollary}\label{cor:forms}
+Every zero of $\tilde\Pi^A_l$ in $\mathbb P^1(\C)$ is of the form $[x:1-x]$ with $x\in(0,1)$ a zero of $F_l$, and it is simple. The same holds for $\tilde\Pi^B_l$ and $G_l$.
+\end{corollary}
+
+\begin{proof}
+The $k_A(l)$ distinct zeros of $F_l$ in $(0,1)$ give $k_A(l)$ distinct zeros $[x:1-x]$ of the binary form $\tilde\Pi^A_l$, which has degree $k_A(l)$.
+\end{proof}
+
+\subsection{Interlacing}
+For real polynomials $f,g$ of the same degree $n\ge0$ we write $f\prec g$ if their zeros are real, simple and satisfy
+\[
+0\le\xi_1<\eta_1<\xi_2<\eta_2<\dots<\xi_n<\eta_n\le1,
+\]
+where $\xi_i$ are the zeros of $f$ and $\eta_i$ those of $g$. The following lemma is a variant of the residue argument of \cite[Lemma~2.4]{Pud26}; compare \cite[Section~1.3]{Fisk}.
+
+\begin{lemma}\label{lem:ratio}
+Let $f\prec g$ with $\lc(f)\lc(g)>0$ and put $Q=f/g$. For every $x\in(0,1)$ with $g(x)\ne0$ and every $D\in(0,1)$,
+\[
+x(x-1)Q'(x)+D\,Q(x)>0 .
+\]
+\end{lemma}
+
+\begin{proof}
+If $n=0$, $Q$ is a positive constant. Otherwise $Q=Q(\infty)+\sum_iw_i/(x-\eta_i)$ with $w_i=f(\eta_i)/g'(\eta_i)$. Exactly $n-i$ zeros of $f$ and of $g'$ lie to the right of $\eta_i$, so $f(\eta_i)$ and $g'(\eta_i)$ have the signs of $(-1)^{n-i}\lc(f)$ and $(-1)^{n-i}\lc(g)$, and $w_i>0$. As $\eta_i>\xi_1\ge0$, we may write
+\[
+Q(x)=Q(0)+\sum_{i=1}^n\frac{w_i\,x}{\eta_i(x-\eta_i)},
+\]
+and $Q(0)\ge0$: $g(0)$ has the sign of $(-1)^n\lc(g)$, while $f(0)$ is zero or has the sign of $(-1)^n\lc(f)$. Since $\frac{d}{dx}\frac{x}{x-\eta}=\frac{-\eta}{(x-\eta)^2}$,
+\[
+x(x-1)Q'(x)+DQ(x)=DQ(0)+\sum_{i=1}^n\frac{w_i\,x\,\bigl((1-x)(1-D)\eta_i+xD(1-\eta_i)\bigr)}{\eta_i(x-\eta_i)^2}.
+\]
+For $x\in(0,1)$, $D\in(0,1)$ and $\eta_i\in(0,1]$ every summand is positive.
+\end{proof}
+
+Put
+\[
+f^*_l=x^{\ind{\rho_l=p}}F_l,\qquad g^*_l=(1-x)^{\ind{\sigma'_l=q}}G_l .
+\]
+By Lemma~\ref{lem:kcount}(b) and Proposition~\ref{prop:rolle} they have the same degree $n_l=k_A(l)+\ind{\rho_l=p}=k_B(l)+\ind{\sigma'_l=q}$.
+
+\begin{theorem}\label{thm:interlace}
+For every $l\ge0$, $f^*_l\prec g^*_l$. In particular $\varphi_l$ and $\psi_l$ have no common zero in $(0,1)$.
+\end{theorem}
+
+\begin{proof}
+We argue by induction on $l$. For $l=0$, $f_0^*=g_0^*=1$ and there is nothing to prove. Assume $f^*_l\prec g^*_l$ and let $\tau_l=\sgn\bigl(\lc(f^*_l)\lc(g^*_l)\bigr)$.
+
+\emph{Step 1: the Wronskian.} From \eqref{eq:phipsi}, using $\rho_l-\rho'_l=-1+N\ind{\rho_l=p}$ and $\sigma_l-\sigma'_l=1-M\ind{\sigma'_l=q}$,
+\[
+R_l:=\frac{\varphi_l}{\psi_l}=h\cdot\frac{f^*_l}{g^*_l},\qquad h(x)=x^{-1/N}(1-x)^{1/M}.
+\]
+Since $h'/h=-D_0(x)/\bigl(x(1-x)\bigr)$ with $D_0(x)=(1-x)/N+x/M\in(0,1)$, we obtain, with $Q=f^*_l/g^*_l$,
+\[
+R_l'=-\frac{h}{x(1-x)}\Bigl(x(x-1)Q'+D_0Q\Bigr).
+\]
+Lemma~\ref{lem:ratio}, applied to $(f^*_l,g^*_l)$ if $\tau_l=1$ and to $(-f^*_l,g^*_l)$ if $\tau_l=-1$, shows that $R_l'$ has the sign $-\tau_l$ wherever $\psi_l\ne0$. Let $W_l=\varphi_l'\psi_l-\varphi_l\psi_l'$, so that $W_l=\psi_l^2R_l'$ off $Z(\psi_l)$. At a zero $\eta\in(0,1)$ of $\psi_l$ we have $W_l(\eta)=-\varphi_l(\eta)\psi_l'(\eta)\ne0$, because the zero is simple and, by $f^*_l\prec g^*_l$, not a zero of $\varphi_l$. By continuity $W_l$ has the constant sign $-\tau_l$ on $(0,1)$.
+
+\emph{Step 2: signs at the zeros of $\psi_{l+1}$.} Let $v_1<\dots<v_K$ be the zeros of $\psi_{l+1}$ in $(0,1)$, so $K=k_B(l+1)$. As $\psi_l'(v_j)=0$, Step~1 and Lemma~\ref{lem:flow} give
+\begin{equation}\label{eq:signs}
+\sgn\varphi_{l+1}(v_j)=-\tau_l\,\sgn\psi_l(v_j)\neq0 .
+\end{equation}
+By Proposition~\ref{prop:rolle}, exactly one point of $E'_l$ lies between $v_j$ and $v_{j+1}$, and it is a zero of $\psi_l$ at which $\psi_l$ changes sign. So $\psi_l(v_j)$ and $\psi_l(v_{j+1})$ have opposite signs, and by \eqref{eq:signs} $\varphi_{l+1}$ has a zero in $(v_j,v_{j+1})$.
+
+\emph{Step 3: the left end.} Suppose $\rho_l\ge1$. Near $0$, $\varphi_l\sim F_l(0)x^{\rho_l/N}$, so $\varphi_l'$, and with it $\varphi_{l+1}$, has the sign of $\varphi_l(0^+)$ near $0$. The sign of $R_l(0^+)$ is $\tau_l$ if $\rho_l<p$ (then $f^*_l(0)\ne0$) and $-\tau_l$ if $\rho_l=p$ (then $\xi_1=0$ and $f^*_l$ changes sign at $0$). If $1\le\rho_l<p$, then $\rho'_l\ge1$, so $0\in E'_l$ and $\psi_l$ has no zero in $(0,v_1]$; hence
+\[
+\sgn\varphi_{l+1}(0^+)=\sgn\varphi_l(0^+)=\tau_l\sgn\psi_l(0^+),\qquad\sgn\varphi_{l+1}(v_1)=-\tau_l\sgn\psi_l(0^+).
+\]
+If $\rho_l=p$, then $\rho'_l=0$, the first point of $E'_l$ is a zero of $\psi_l$, and $\psi_l$ has exactly one zero in $(0,v_1)$; hence $\sgn\varphi_{l+1}(0^+)=-\tau_l\sgn\psi_l(0^+)$ and $\sgn\varphi_{l+1}(v_1)=\tau_l\sgn\psi_l(0^+)$. In both cases $\varphi_{l+1}$ has a zero in $(0,v_1)$ when $K\ge1$.
+
+\emph{Step 4: the right end.} Suppose $\sigma'_l=0$, so that $\sigma_l=1$ and $g^*_l=G_l$ has all its zeros in $(0,1)$. Then $f^*_l(1)$ and $g^*_l(1)$ have the signs of their leading coefficients and $\sgn R_l(1^-)=\tau_l$. Near $1$, $\varphi_l\sim F_l(1)(1-x)^{1/M}$, so $\varphi_{l+1}$ has the sign of $-\varphi_l(1^-)$ there. As $1\notin E'_l$, the last point of $E'_l$ is a zero of $\psi_l$ and $\psi_l$ has exactly one zero in $(v_K,1)$. Therefore
+\[
+\sgn\varphi_{l+1}(1^-)=-\tau_l\sgn\psi_l(1^-),\qquad \sgn\varphi_{l+1}(v_K)=-\tau_l\sgn\psi_l(v_K)=\tau_l\sgn\psi_l(1^-),
+\]
+and $\varphi_{l+1}$ has a zero in $(v_K,1)$ when $K\ge1$.
+
+\emph{Step 5: counting.} Since $\rho_{l+1}=p$ if and only if $\rho_l=0$, and $\sigma'_{l+1}=q$ if and only if $\sigma'_l=0$, Lemma~\ref{lem:kcount}(b) at $l+1$ reads
+\[
+k_A(l+1)=K-1+\ind{\rho_l\ge1}+\ind{\sigma'_l=0}.
+\]
+If $K\ge1$, Steps~2--4 have produced this many distinct zeros of $\varphi_{l+1}$ in $(0,1)$, none equal to a $v_j$. By Proposition~\ref{prop:rolle} there are no others. So $\varphi_{l+1}$ has one zero in each $(v_j,v_{j+1})$, one in $(0,v_1)$ if and only if $\rho_{l+1}<p$, and one in $(v_K,1)$ if and only if $\sigma'_{l+1}=q$. The zeros of $f^*_{l+1}$ are those of $\varphi_{l+1}$ together with $0$ when $\rho_{l+1}=p$, and the zeros of $g^*_{l+1}$ are the $v_j$ together with $1$ when $\sigma'_{l+1}=q$. The list above says exactly that they interlace with a zero of $f^*_{l+1}$ first and a zero of $g^*_{l+1}$ last, that is, $f^*_{l+1}\prec g^*_{l+1}$. If $K=0$, then $n_{l+1}=\ind{\sigma'_{l+1}=q}\le1$; when $n_{l+1}=1$ the only zero of $g^*_{l+1}$ is $1$ and the only zero of $f^*_{l+1}$ lies in $[0,1)$, so again $f^*_{l+1}\prec g^*_{l+1}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gcd}]
+Let $(a_0,b_0)\in\C^2$ be a common zero of $A_l$ and $B_l$ with $a_0b_0\ne0$. By Lemma~\ref{lem:transport}, $(u_0,v_0)=(b_0/\mu,a_0/\kappa)$ is a common zero of $\Phi_l$ and $\Psi_l$ with $u_0v_0\ne0$, so $[u_0^N:v_0^M]$ is a common zero of $\tilde\Pi^A_l$ and $\tilde\Pi^B_l$. By Corollary~\ref{cor:forms} it equals $[x_0:1-x_0]$ with $x_0\in(0,1)$ and $F_l(x_0)=G_l(x_0)=0$, so $x_0$ is a common zero of $\varphi_l$ and $\psi_l$, contrary to Theorem~\ref{thm:interlace}. Hence every common zero lies on the axes. The greatest common divisor is weighted homogeneous, and an irreducible factor other than $a$ and $b$ would vanish at a point off the axes. So $\gcd(A_l,B_l)=a^{\min(\sigma_l,\sigma'_l)}b^{\min(\rho_l,\rho'_l)}$ by Lemma~\ref{lem:extreme}. With $r=(l-1)\bmod N$ we have $\rho_l=p-r$ and $\rho'_l=(p+1-r)\ind{r\ge1}$, so the minimum is $(p-r)\ind{r\ge1}$; likewise $\min(\sigma_l,\sigma'_l)=(q-s)\ind{s\ge1}$.
+\end{proof}
+
+\section{A weighted B\'ezout count}\label{sec:bezout}
+
+In this section $\alpha,\beta$ are coprime positive integers, $\delta$ is a positive integer, and $f_1,f_2\in K[a,b]$ are weighted homogeneous of weights $\alpha+\delta$ and $\beta+\delta$ for $\wt a=\alpha$, $\wt b=\beta$. Then $D=f_1\partial_a+f_2\partial_b$ raises weights by $\delta$, and $A_l=D^l(a)$, $B_l=D^l(b)$ are weighted homogeneous of weights $W_A(l)=\alpha+l\delta$ and $W_B(l)=\beta+l\delta$. By Section~\ref{sec:jets}, the system $F_{p,q}$ with $(p,q)\ne(1,1)$ is of this kind, with $\alpha,\beta,\delta$ as there.
+
+Fix $m\ge0$, put $l=m+1$, assume $A_l\ne0\ne B_l$, and let $F=A_l+U$, $G=B_l+V$ with $(U,V)\in\Omega$ as in Lemma~\ref{lem:degcount}. Let $S=K[Z,a,b]$, graded by $\wt Z=1$, $\wt a=\alpha$, $\wt b=\beta$. We use the following condition on the weighted components of $F$ and $G$.
+\begin{itemize}[leftmargin=2.5em]
+\item[(T)] Every element of $V_m$ has weighted components of weight at most $W_A(l)$ and at most $W_B(l)$, and the components of $F$ and $G$ of weights $W_A(l)$ and $W_B(l)$ are $c_1A_l$ and $c_2B_l$ with $c_1c_2\ne0$.
+\end{itemize}
+Under (T) let $F^h,G^h\in S$ be the weighted homogenisations of $F,G$ to weights $W_A=W_A(l)$ and $W_B=W_B(l)$; then $F^h|_{Z=0}=c_1A_l$ and $G^h|_{Z=0}=c_2B_l$.
+
+\begin{lemma}\label{lem:top}
+Condition \textup{(T)} holds for $(U,V)$ in a dense open subset of $\Omega$ in each of the following cases:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $\delta>|\alpha-\beta|$; then $c_1=c_2=1$;
+\item the system $F_{p,q}$ with $p=1$ and $q\ge2$;
+\item the system $F_{p,q}$ with $q=1$ and $p\ge2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The space $V_m$ is spanned by $1$ and the $A_j,B_j$ with $j\le m$, of weights $0$, $\alpha+j\delta$ and $\beta+j\delta$. (a) For $j\le m$ we have $\alpha+j\delta\le W_A(l)-\delta<W_B(l)$ and $\beta+j\delta\le W_B(l)-\delta<W_A(l)$ because $|\alpha-\beta|<\delta$, so all components of $U$ and $V$ have lower weight. (b) Here $\beta-\alpha=\delta$ by \eqref{eq:deltabig}, so all spanning elements have weight less than $W_B(l)$, and the only one of weight $W_A(l)$ is $B_m$, all others having lower weight. Since $B_m=A_l$, the component of $U$ of weight $W_A(l)$ is $uA_l$ for a linear function $u$ of $U$ that is not constant, and $c_1=1+u$ is nonzero on a dense open set. (c) is (b) with the roles of $a$ and $b$ exchanged.
+\end{proof}
+
+The line $Z=0$ of the weighted projective plane $\PP(1,\alpha,\beta)$ \cite{Dol82} is the weighted projective line $\PP(\alpha,\beta)$, and we write its points as $[0:a_0:b_0]$ or $[a_0:b_0]$. Let $Z_l$ be the set of common zeros of $A_l$ and $B_l$ on it; it is finite because $A_l$ and $B_l$ are nonzero. For $\xi=[0:a_0:b_0]\in Z_l$ let $\varepsilon_\xi$ be $\alpha$ if $b_0=0$, $\beta$ if $a_0=0$, and $1$ otherwise; this is the order of the stabiliser of $(a_0,b_0)$ in the weighted action of $K^\times$. If $a_0\ne0$ we normalise $a_0=1$ and put
+\[
+\ell_\xi=\dim_K K[Z,b]_{(Z,\,b-b_0)}\big/\bigl(F^h(Z,1,b),G^h(Z,1,b)\bigr);
+\]
+if $a_0=0$ we put $\ell_\xi=\dim_K K[Z,a]_{(Z,a)}/\bigl(F^h(Z,a,1),G^h(Z,a,1)\bigr)$.\footnote{The normalisation $a_0=1$ leaves the choice of $b_0$ up to multiplication by $\zeta^\beta$ with $\zeta^\alpha=1$, and $\ell_\xi$ does not depend on it, because $F^h(\zeta Z,1,\zeta^\beta b)=\zeta^{W_A}F^h(Z,1,b)$ and similarly for $G^h$.} We put $\ell_\xi=0$ for $\xi\notin Z_l$.
+
+\begin{proposition}\label{prop:bezout}
+Assume \textup{(T)}. For $(U,V)$ in a dense open subset of $\Omega$,
+\[
+\deg X_m=\frac{W_AW_B}{\alpha\beta}-\sum_{\xi\in Z_l}\frac{\ell_\xi}{\varepsilon_\xi}.
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Regular sequence.} A common factor $H$ of $F^h$ and $G^h$ of positive weight is weighted homogeneous and not divisible by $Z$, because $Z$ divides neither $F^h$ nor $G^h$. Then $H(1,a,b)$ is a nonconstant common factor of $F$ and $G$, which is impossible because $F$ and $G$ have finitely many common zeros. Hence $F^h,G^h$ is a regular sequence in $S$ and $M_\bullet=S/(F^h,G^h)$ is a graded Cohen--Macaulay module of dimension one, with Hilbert series
+\[
+\sum_{d\ge0}\dim_K M_d\,t^d=\frac{(1-t^{W_A})(1-t^{W_B})}{(1-t)(1-t^\alpha)(1-t^\beta)}
+\]
+\cite[Chapter~4]{BH98}. Its Hilbert function is eventually periodic, and its average, $\lim_{t\to1^-}(1-t)\sum_d\dim M_dt^d$, equals $W_AW_B/(\alpha\beta)$.
+
+\emph{Decomposition.} Let $T\subset M_\bullet$ be the submodule annihilated by a power of $Z$ and $M'=M_\bullet/T$. The associated primes of $M'$ do not contain $Z$; they are the ideals $P_x=(a-x_1Z^\alpha,\,b-x_2Z^\beta)$ of the common zeros $(x_1,x_2)\in K^2$ of $F$ and $G$, and $S/P_x\cong K[Z]$. A graded composition series of $M'$ has factors $S/Q$ with $Q\supseteq P_x$ for some $x$, each finite over $K[Z]$. Hence $M'$ is a finitely generated torsion-free graded $K[Z]$-module, so it is free, and its rank is $\dim_K M'[Z^{-1}]_0=\dim_K M_\bullet[Z^{-1}]_0=\dim_KK[a,b]/(F,G)=\deg X_m$ by Lemma~\ref{lem:degcount}. The Hilbert function of $M'$ is eventually equal to $\deg X_m$.
+
+\emph{The torsion.} $T$ is supported on $V(Z,A_l,B_l)$, which consists of the irrelevant ideal and the primes $\mathfrak p_\xi=(Z,\phi_\xi)$, $\xi\in Z_l$, where $\phi_\xi=b$ if $b_0=0$, $\phi_\xi=a$ if $a_0=0$, and $\phi_\xi=b_0^\alpha a^\beta-a_0^\beta b^\alpha$ otherwise; the last polynomial is irreducible because $\gcd(\alpha,\beta)=1$. A graded composition series of $T$ has factors isomorphic to shifts of the $S/\mathfrak p_\xi$ and of $K$; the number of factors $S/\mathfrak p_\xi$ is $\length(T_{\mathfrak p_\xi})=\length(M_{\mathfrak p_\xi})$, since no $P_x$ is contained in $\mathfrak p_\xi$. The Hilbert function of a shift of $S/\mathfrak p_\xi$ is eventually periodic with average $1/\varepsilon_\xi$: for $K[a]$ and $K[b]$ the averages are $1/\alpha$ and $1/\beta$, and $K[a,b]/(\phi_\xi)$ has Hilbert series $(1-t^{\alpha\beta})/((1-t^\alpha)(1-t^\beta))$, with average $1$. Averaging the Hilbert function of $0\to T\to M_\bullet\to M'\to0$ gives
+\[
+\frac{W_AW_B}{\alpha\beta}=\sum_{\xi\in Z_l}\frac{\length M_{\mathfrak p_\xi}}{\varepsilon_\xi}+\deg X_m .
+\]
+
+\emph{The lengths.} Let $\xi\in Z_l$ with $a_0=1$, and let $\mathfrak m=(Z,b-b_0,a-1)$. The only minimal prime of the one-dimensional Cohen--Macaulay module $M_{\mathfrak m}$ is $\mathfrak p_\xi$, and $a-1$ is a parameter for it. By the associativity formula for multiplicities \cite[Chapter~4]{BH98},
+\[
+\length\bigl(M_{\mathfrak m}/(a-1)M_{\mathfrak m}\bigr)=e\bigl(a-1;M_{\mathfrak m}\bigr)=\length(M_{\mathfrak p_\xi})\cdot e\bigl(a-1;(S/\mathfrak p_\xi)_{\mathfrak m}\bigr)=\length(M_{\mathfrak p_\xi}),
+\]
+where the last multiplicity is $1$ because the curve $\phi_\xi=0$ is smooth at $(1,b_0)$ with $\partial\phi_\xi/\partial b\ne0$ there, so that $a-1$ generates the maximal ideal of its local ring. The left side is $\ell_\xi$, since $M/(a-1)M=K[Z,b]/(F^h(Z,1,b),G^h(Z,1,b))$. The case $a_0=0$ is the same with $a$ and $b$ exchanged.
+\end{proof}
+
+The local numbers $\ell_\xi$ will be computed with Newton polygons. For $h\in K[Z,y]$ let $\Delta(h)\subset\R^2$ be the convex hull of $\R_{\ge0}^2+\{(e,\nu):Z^ey^\nu\text{ occurs in }h\}$, and for a rational $\sigma>0$ put $\varphi_h(\sigma)=\min\{e+\sigma\nu:(e,\nu)\in\Delta(h)\}$ and let $\inn_\sigma(h)$ be the sum of the terms $Z^ey^\nu$ of $h$ with $e+\sigma\nu=\varphi_h(\sigma)$. A bounded edge $E$ of $\Delta(h)$ from $(e_1,\nu_1)$ to $(e_2,\nu_2)$, $e_1<e_2$, has height $\eta(E)=\nu_1-\nu_2$ and slope parameter $\sigma(E)=(e_2-e_1)/(\nu_1-\nu_2)$; the same terms are used for any closed convex set $\Delta\subset\R^2_{\ge0}$ that is the convex hull of $\R^2_{\ge0}$ and finitely many points and meets both axes. For two such sets put
+\[
+\mathcal N(\Delta,\Delta')=\sum_E\eta(E)\,\min\{e+\sigma(E)\nu:(e,\nu)\in\Delta'\},
+\]
+the sum over the bounded edges $E$ of $\Delta$. Thus $\mathcal N(\Delta(f),\Delta(g))=\sum_E\eta(E)\varphi_g(\sigma(E))$.
+
+\begin{lemma}\label{lem:newton}
+Let $f,g\in K[Z,y]$ with $f(0,0)=g(0,0)=0$, and assume that $f(0,y)$, $f(Z,0)$, $g(0,y)$ and $g(Z,0)$ are nonzero. Assume that for every bounded edge $E$ of $\Delta(f)$ the polynomials $\inn_{\sigma(E)}(f)$ and $\inn_{\sigma(E)}(g)$ have no common zero in $(K^\times)^2$. Then the intersection multiplicity of $f$ and $g$ at the origin is $\mathcal N(\Delta(f),\Delta(g))$.
+\end{lemma}
+
+\begin{proof}
+Let $\nu_0$ be the order of $f(0,y)$. By the Weierstrass preparation theorem, $f$ is a unit times a Weierstrass polynomial of degree $\nu_0$ in $y$, and by the Newton--Puiseux theorem its roots are Puiseux series $y_1(Z),\dots,y_{\nu_0}(Z)$; since $f(Z,0)\ne0$, the heights of the bounded edges add up to $\nu_0$, and for each edge $E$ exactly $\eta(E)$ roots have the form $cZ^{\sigma(E)}+\dots$ with $c\ne0$ and $\inn_{\sigma(E)}(f)(1,c)=0$. The intersection multiplicity is $\sum_i\ord_Zg(Z,y_i(Z))$ \cite[Sections~1.2 and~2.6]{CA00}. For a root $y_i=cZ^\sigma+\dots$ the terms of $g$ of least order along it are those of $\inn_\sigma(g)$, so $g(Z,y_i(Z))=\inn_\sigma(g)(1,c)Z^{\varphi_g(\sigma)}+\dots$, and $\inn_\sigma(g)(1,c)\ne0$ because $(1,c)$ is a zero of $\inn_\sigma(f)$ in the torus. Summing over the roots gives the formula.
+\end{proof}
+
+\section{The two points at infinity of $F_{p,q}$}\label{sec:local}
+
+We keep the notation of Section~\ref{sec:bezout} for the system $F_{p,q}$ with $(p,q)\ne(1,1)$, so that \textup{(T)} holds by Lemma~\ref{lem:top}, with $l=m+1$. By Theorem~\ref{thm:gcd}, $Z_l$ is contained in $\{[0:1:0],[0:0:1]\}$, with $\varepsilon=\alpha$ and $\varepsilon=\beta$ respectively; write $\ell_a$ and $\ell_b$ for the corresponding local numbers. Let $\lambda=l\bmod N$, so that $r=m\bmod N=(\lambda-1)\bmod N$.
+
+\begin{proposition}\label{prop:local}
+For $(U,V)$ in a dense open subset of $\Omega$,
+\[
+\ell_a=(p-r)\,r\,\delta,\qquad \ell_b=(q-s)\,s\,\delta .
+\]
+\end{proposition}
+
+\begin{proof}
+Put $f(Z,b)=F^h(Z,1,b)$ and $g(Z,b)=G^h(Z,1,b)$. Write $U=u_0+\sum_{t=1}^{l}(u_{A,t}A_{l-t}+u_{B,t}B_{l-t})$ with coefficients chosen generically.\footnote{The map from the coefficients to $U$ is linear and onto $V_m$, so generic coefficients give a generic $U$; when $p=1$ or $q=1$ the spanning elements are dependent, and the representation is not unique.} Each term of $f$ is a coefficient times $Z^e$ times a term $b^j$ of $A_l(1,b)$ ($e=0$), of $A_{l-t}(1,b)$ ($e=t\delta$), of $B_{l-t}(1,b)$ ($e=\alpha-\beta+t\delta$), or of $1$ ($e=W_A$), with $1\le t\le l$; the same holds for $g$ with $B_l(1,b)$ at $e=0$, $e=\beta-\alpha+t\delta$ for $A_{l-t}$, $e=t\delta$ for $B_{l-t}$ and $e=W_B$ for $1$. By Lemma~\ref{lem:extreme}, the $b$-exponents $j$ of $A_{l-t}$ satisfy $j\equiv t-\lambda$ and those of $B_{l-t}$ satisfy $j\equiv t+1-\lambda\pmod N$.
+
+If $\lambda=0$, then $\rho_l=0$ and $f(0,0)=c_1A_l(1,0)\ne0$, so $\ell_a=0$; if $\lambda=1$, then $\rho'_l=0$ and $g(0,0)=c_2B_l(1,0)\ne0$. In both cases $r(p-r)=0$, and for $p=1$ there are no other cases. Let now $2\le\lambda\le p$, so that $p\ge2$, $r=\lambda-1\in[1,p-1]$, and by Section~\ref{sec:jets} $\beta-\alpha<\delta$ and $\alpha-\beta\le\delta$, with equality only for $q=1$. Put
+\[
+f_P=p+1-\lambda,\quad e_P=\alpha-\beta+(\lambda-1)\delta,\qquad f_Q=p+2-\lambda,\quad e_Q=(\lambda-1)\delta .
+\]
+These are positive, since $e_P\ge(\lambda-2)\delta+(\alpha-\beta+\delta)$. We claim that every term $Z^eb^j$ of $f$ satisfies $j/f_P+e/e_P\ge1$, that $f(0,b)$ has order exactly $f_P$, and that the coefficient of $Z^{e_P}$ in $f$ is nonzero; and similarly for $g$ with $(f_Q,e_Q)$.
+
+Indeed, $f(0,b)=c_1A_l(1,b)$ has order $\rho_l=p+1-\lambda=f_P$ by Lemma~\ref{lem:extreme}. For a term from $A_{l-t}$ with $t<\lambda$ we have $j\equiv t-\lambda\not\equiv0$, so $j\ge N+t-\lambda>f_P$. For a term from $B_{l-t}$ with $t<\lambda-1$ we have $j\ge N+t+1-\lambda>f_P$. All other terms have $e\ge e_P$: for $A_{l-t}$ with $t\ge\lambda$, $e=t\delta\ge\lambda\delta\ge e_P$, with equality only if $t=\lambda$ and $q=1$; for $B_{l-t}$ with $t\ge\lambda-1$, $e=\alpha-\beta+t\delta\ge e_P$, with equality only if $t=\lambda-1$; and $W_A>e_P$. So the terms with $j=0$ and $e=e_P$ come from $B_{l-\lambda+1}$ and, when $q=1$, from $A_{l-\lambda}$, which then equals $B_{l-\lambda+1}$. The index $l-\lambda+1$ lies in $[1,m]$, and $B_{l-\lambda+1}$ has a term free of $b$ by Lemma~\ref{lem:extreme}, because $1-(l-\lambda+1)\equiv0\pmod N$. Its coefficient in $f$ is a nonconstant linear function of the coefficients of $U$, hence nonzero for generic $U$.
+
+For $g$, $g(0,b)=c_2B_l(1,b)$ has order $\rho'_l=f_Q$. For $B_{l-t}$ with $t<\lambda-1$ we have $j\ge N+t+1-\lambda>f_Q$; for $A_{l-t}$ with $t<\lambda$ we have $j\ge N+t-\lambda\ge f_Q$ and $e=\beta-\alpha+t\delta\ge(t-1)\delta\ge0$, so $j/f_Q+e/e_Q\ge1$. The remaining terms have $e\ge e_Q$: for $B_{l-t}$ with $t\ge\lambda-1$, $e=t\delta\ge e_Q$; for $A_{l-t}$ with $t\ge\lambda$, $e=\beta-\alpha+t\delta\ge(t-1)\delta\ge e_Q$, with equality only if $t=\lambda$ and $q=1$. The term $Z^{e_Q}$ comes from $B_{l-\lambda+1}$ and, when $q=1$, from $A_{l-\lambda}=B_{l-\lambda+1}$, with a generic coefficient as before.
+
+So $\Delta(f)$ has the single bounded edge from $(0,f_P)$ to $(e_P,0)$ and $\Delta(g)$ the single bounded edge from $(0,f_Q)$ to $(e_Q,0)$, in the $(e,j)$-plane (Figure~\ref{fig:monomial}, right). Now
+\[
+f_Pe_Q<f_Qe_P,
+\]
+because $f_Qe_P-f_Pe_Q=(\lambda-1)\delta+(p+2-\lambda)(\alpha-\beta)$, which is positive if $\alpha\ge\beta$, and if $\alpha<\beta$ it is at least $(\lambda-1)\delta-p(\beta-\alpha)$ with $\lambda\ge2$, and $\delta-p(\beta-\alpha)=(pq-1-pq+p^2)/g>0$. Hence $\sigma=e_P/f_P>e_Q/f_Q$, so $\varphi_g(\sigma)=e_Q$ and $\inn_\sigma(g)$ is the single term $Z^{e_Q}$, which has no zero in the torus. Lemma~\ref{lem:newton} gives $\ell_a=f_P\,e_Q=(p+1-\lambda)(\lambda-1)\delta=(p-r)r\delta$.
+
+The derivation $D$, and with it the whole construction, is unchanged when $(a,p,A_l)$ and $(b,q,B_l)$ are exchanged, and this exchange swaps $F$ and $G$. Hence $\ell_b=(q-s)s\delta$. The finitely many genericity conditions used are open and nonempty.
+\end{proof}
+
+\section{Proofs of Theorem~\ref{thm:main} and Corollary~\ref{cor:pogudin}}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $p=q=1$, then $A_l$ and $B_l$ are $a$ and $b$ in some order, $X_m$ is a linear subspace, and $\deg X_m=1$, which is the value of the formula for $c=0$. Otherwise \textup{(T)} holds by Lemma~\ref{lem:top}, $Z_l\subseteq\{[0:1:0],[0:0:1]\}$ by Theorem~\ref{thm:gcd}, and Propositions~\ref{prop:bezout} and~\ref{prop:local} give
+\[
+\deg X_m=\frac{(\alpha+l\delta)(\beta+l\delta)}{\alpha\beta}-\frac{(p-r)r\delta}{\alpha}-\frac{(q-s)s\delta}{\beta},\qquad l=m+1 .
+\]
+Multiplying numerators and denominators by $g$ and using $g\alpha=p+1$, $g\beta=q+1$, $g\delta=c$, we get $g(\alpha+l\delta)=p+1+(m+1)c=p(q+1)+mc$ and $g(\beta+l\delta)=q(p+1)+mc$, which is the formula.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:pogudin}]
+For $p=q=n$, $c=n^2-1$, the first term is $(n(n+1)+m(n^2-1))^2/(n+1)^2=((n-1)m+n)^2$, and the bracket is $2(n-1)r(n-r)$ because $s=r$. For $n=2$ this is $(m+2)^2-2\ind{r=1}$, and for $n=3$ it is $(2m+3)^2-4r(3-r)$, which is $(2m+3)^2-8$ for $r\in\{1,2\}$; this is \eqref{eq:pogudin}. For $(p,q)=(2,3)$, $c=5$ and the formula becomes the one in (ii); evaluating it gives the listed values. Part (iii) follows from the shape of the formula, since $c\ne0$, $r(p-r)/(p+1)$ depends only on $m\bmod(p+1)$ and $s(q-s)/(q+1)$ only on $m\bmod(q+1)$.
+\end{proof}
+
+\begin{remark}\label{rem:scaling}
+A linear change of the coordinates $x_i$ and a rescaling of $t$ act on the jet coordinates by a linear automorphism, so they do not change $\deg X_m$. For $pq\ge2$ and $\lambda\mu\ne0$, the substitution $x_1=k_1X_1$, $x_2=k_2X_2$ with $k_1^{pq-1}=1/(\lambda\mu^p)$ and $k_2=\mu k_1^q$ turns $x_1'=\lambda x_2^p$, $x_2'=\mu x_1^q$ into $F_{p,q}$, so Theorem~\ref{thm:main} also holds for these systems.
+\end{remark}
+
+\begin{remark}\label{rem:more}
+The proof gives more than the degree. For generic $(U,V)$ the curves $A_{m+1}+U=0$ and $B_{m+1}+V=0$ in $\PP(1,\alpha,\beta)$ meet at infinity at most at $[0:1:0]$ and $[0:0:1]$, with local ideals of the explicit lengths of Proposition~\ref{prop:local}, and all their affine intersection points are simple. Since $\mu^N/\kappa^M=-N/M$, Corollary~\ref{cor:forms} also shows that the zeros $z\ne0$ of $A_l(1,z)$ are exactly the solutions of $z^{p+1}=\frac{p+1}{q+1}\cdot\frac{x}{x-1}$ with $x$ a zero of $F_l$; in particular every such $z^{p+1}$ is a negative real number.
+\end{remark}
+
+\section{Question 7}\label{sec:q7}
+
+We now turn to the dependence of $\deg X_m$ on the system. Section~\ref{sec:q7n} gives the generic value in any number of variables, Section~\ref{sec:q7wh} proves Theorem~\ref{thm:wh}, Section~\ref{sec:q7fam} treats the family of Theorem~\ref{thm:q7}(b), and Section~\ref{sec:q7open} states what remains.
+
+\subsection{Any number of variables}\label{sec:q7n}
+
+\begin{theorem}\label{thm:bound}
+Let $f_1,\dots,f_n\in K[y_1,\dots,y_n]$ with $\max_i\deg f_i=d\ge2$, let $f_{i,d}$ be the homogeneous part of degree $d$ of $f_i$, and put $D_d=\sum_if_{i,d}\,\partial/\partial y_i$ and $e_m=1+(m+1)(d-1)$. For the system $x_i'=f_i(x)$,
+\[
+\deg X_m\le e_m^{\,n},
+\]
+with equality if and only if the forms $D_d^{m+1}(y_1),\dots,D_d^{m+1}(y_n)$ of degree $e_m$ have no common zero in $\PP^{n-1}$. Equality holds for every $m$ when $f_i=y_i^d$ for all $i$, and when the coefficients of $f$ lie outside a countable union of proper Zariski closed subsets.
+\end{theorem}
+
+\begin{proof}
+For a polynomial $h$ of degree at most $s$ with component $h_s$ of degree $s$, $D(h)$ has degree at most $s+d-1$ and its component of that degree is $D_d(h_s)$. Hence $D^ly_i$ has degree at most $1+l(d-1)$, every element of $V_m$ has degree less than $e_m$, and the polynomials $F_i=D^{m+1}y_i+U_i$ of Lemma~\ref{lem:degcount} have degree at most $e_m$, with component $H_i=D_d^{m+1}(y_i)$ of degree $e_m$. Let $F_i^h=Z^{e_m}F_i(y/Z)$ and $Y=V(F_1^h,\dots,F_n^h)\subset\PP^n$. The affine part of $Y$ consists of the $\deg X_m$ simple common zeros of the $F_i$, and $Y\cap\{Z=0\}=V(H_1,\dots,H_n)$.
+
+If the $H_i$ have a common zero, then $Y$ has an irreducible component inside $\{Z=0\}$, because a component through a point at infinity that is not contained in $\{Z=0\}$ would have infinitely many affine points. By the refined B\'ezout theorem \cite[Example~8.4.6]{Ful98}, the sum of the degrees of the irreducible components of $Y$ is at most $\prod_i\deg V(F_i^h)\le e_m^{\,n}$; the affine points contribute $\deg X_m$ and the component at infinity at least one more, so $\deg X_m<e_m^{\,n}$. If the $H_i$ have no common zero, then $Y$ is finite, because a positive-dimensional subvariety of $\PP^n$ meets $\{Z=0\}$, and all its points are affine. Then $F_1^h,\dots,F_n^h$ is a regular sequence with Hilbert polynomial $e_m^{\,n}$, the $Z$-torsion of $K[Z,y]/(F_1^h,\dots,F_n^h)$ has finite length, and the argument of Proposition~\ref{prop:bezout}, with all weights equal to one, gives $\deg X_m=\dim_KK[y]/(F_1,\dots,F_n)=e_m^{\,n}$.
+
+For $f_i=y_i^d$ we have $D^l(y_i)=\prod_{j<l}(1+j(d-1))\,y_i^{1+l(d-1)}$, and these forms have no common zero. For fixed $m$, equality is the nonvanishing of the resultant of the $H_i$, a polynomial in the coefficients of $f$ that is nonzero at $f_i=y_i^d$; the exceptional sets for $m=0,1,2,\dots$ form a countable union of proper closed subsets.
+\end{proof}
+
+\begin{example}\label{ex:zd}
+For $d\ge2$ let $f_1+\mathrm{i}f_2=(a+\mathrm{i}b)^d$ with $f_1,f_2$ real, that is, the system $z'=z^d$ for $z=x_1+\mathrm{i}x_2$. With $z=a+\mathrm{i}b$ and $\bar z=a-\mathrm{i}b$ we have $D(z)=z^d$, $D(\bar z)=\bar z^d$, so $A_l$ and $B_l$ are nonzero multiples of $z^{e}+\bar z^{e}$ and $(z^{e}-\bar z^{e})/\mathrm{i}$ with $e=1+l(d-1)$. Their only common zero is $0$, and $\deg X_m=(1+(m+1)(d-1))^2$ for every $m$.
+\end{example}
+
+\subsection{Planar weighted homogeneous systems}\label{sec:q7wh}
+
+In this subsection we assume the following.
+\begin{itemize}[leftmargin=2.5em]
+\item[(W)] $\alpha,\beta$ are coprime positive integers, $\delta$ is an integer with $\delta>|\alpha-\beta|$, $f_1,f_2\in K[a,b]$ are coprime and weighted homogeneous of weights $\alpha+\delta$ and $\beta+\delta$, and no $A_l=D^l(a)$ or $B_l=D^l(b)$ is zero.
+\end{itemize}
+Put $\Theta=\alpha af_2-\beta bf_1$, which is weighted homogeneous. For a point $\xi=[a_0:b_0]$ of $\PP(\alpha,\beta)$ and a weighted homogeneous $h$, the conditions $h(\xi)=0$ and $h(\xi)\ne0$ are well defined, and we write $\ord_\xi h$ for the order of vanishing of $h(1,b)$ at $b_0$ after normalising $a_0=1$, or of $h(a,1)$ at $0$ if $a_0=0$, as in Section~\ref{sec:bezout}. We call $\xi$ invariant if $\Theta(\xi)=0$; this means that the vector field $(f_1,f_2)$ is tangent to the orbit of $(a_0,b_0)$ under the weighted action of $K^\times$. The Taylor supports $S_a(\xi)$ and $S_b(\xi)$ are defined in the introduction, and $Z_l$ is the set of $\xi$ with $l\notin S_a(\xi)\cup S_b(\xi)$, in accordance with Section~\ref{sec:bezout}.
+
+\begin{lemma}\label{lem:orders}
+Let $\xi\in\PP(\alpha,\beta)$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item If $\xi$ is invariant, then $\xi\notin Z_l$ for every $l\ge1$.
+\item If $\xi$ is not invariant, then $S_a(\xi)$ and $S_b(\xi)$ are infinite, each of them contains $0$ or $1$, and for every $j\ge0$
+\[
+\ord_\xi A_j=\min\bigl(S_a(\xi)\cap[j,\infty)\bigr)-j,\qquad \ord_\xi B_j=\min\bigl(S_b(\xi)\cap[j,\infty)\bigr)-j .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $(a_0,b_0)$ represent $\xi$ and let $x(t)=(a(t),b(t))=\sum_{i\ge0}\bigl(A_i(a_0,b_0),B_i(a_0,b_0)\bigr)t^i/i!$ in $K[[t]]^2$. The map $h\mapsto\sum_i(D^ih)(a_0,b_0)\,t^i/i!$ is a homomorphism of $K$-algebras $K[a,b]\to K[[t]]$, by the Leibniz rule for $D^i(hk)$, and it sends $a$ and $b$ to $a(t)$ and $b(t)$; hence
+\begin{equation}\label{eq:lie}
+h(x(t))=\sum_{i\ge0}(D^ih)(a_0,b_0)\,\frac{t^i}{i!}\qquad(h\in K[a,b]).
+\end{equation}
+With $h=f_1=D(a)$ and $h=f_2$ this says $x'=f(x)$, so $x(t)$ is the formal solution with $x(0)=(a_0,b_0)$; such a solution is unique, its coefficients being determined recursively.
+
+(a) Here $f(a_0,b_0)=\lambda(\alpha a_0,\beta b_0)$ for some $\lambda\in K$. If $\lambda=0$, then $f_1$ and $f_2$ vanish at $(a_0,b_0)$ and hence on the orbit of this point, so the irreducible weighted homogeneous polynomial vanishing on the orbit divides both, which is excluded. If $\lambda\ne0$, let $s(t)=(1-\delta\lambda t)^{-1/\delta}\in K[[t]]$, so that $s'=\lambda s^{1+\delta}$. Then $(a_0s^\alpha,b_0s^\beta)$ is a formal solution,\footnote{$\frac{d}{dt}(a_0s^\alpha)=\lambda\alpha a_0s^{\alpha+\delta}=s^{\alpha+\delta}f_1(a_0,b_0)=f_1(a_0s^\alpha,b_0s^\beta)$, and similarly for the second component.} so it equals $x(t)$. For $w>0$ the coefficients of $s^w=(1-\delta\lambda t)^{-w/\delta}$ are $\frac{w}{\delta}(\frac{w}{\delta}+1)\cdots(\frac{w}{\delta}+i-1)(\delta\lambda)^i/i!\ne0$. Since $a_0$ or $b_0$ is nonzero, for every $i$ one of $A_i(a_0,b_0)$ and $B_i(a_0,b_0)$ is nonzero.
+
+(b) By \eqref{eq:lie}, $A_j(x(t))=\sum_iA_{i+j}(a_0,b_0)t^i/i!$ has order $\min(S_a\cap[j,\infty))-j$ in $t$. Suppose $a_0\ne0$ and normalise $a_0=1$. Then $a(t)\in1+tK[[t]]$ has an $\alpha$-th root $\varrho(t)\in1+tK[[t]]$, and $\eta(t)=b(t)\varrho(t)^{-\beta}$ satisfies $\eta(0)=b_0$ and
+\[
+\eta'(0)=b'(0)-\tfrac{\beta}{\alpha}b_0a'(0)=f_2(1,b_0)-\tfrac{\beta}{\alpha}b_0f_1(1,b_0)=\Theta(1,b_0)/\alpha\ne0 .
+\]
+Weighted homogeneity gives $A_j(x(t))=\varrho(t)^{W_A(j)}A_j(1,\eta(t))$, and since $\varrho$ is a unit and $\eta(t)-b_0$ has order one, the order of $A_j(x(t))$ is $\ord_\xi A_j$. This is finite, because $A_j\ne0$ and a weighted homogeneous $h$ with $h(1,b)=0$ is zero, its monomials having distinct $b$-exponents. If $a_0=0$, then $b_0\ne0$, and the same argument with $a$ and $b$ exchanged applies, now with $\eta'(0)=f_1(0,1)=-\Theta(0,1)/\beta\ne0$ after normalising $b_0=1$. The same holds for $B_j$. As all orders are finite, $S_a$ and $S_b$ are infinite. Finally $0\in S_a$ if $a_0\ne0$, while if $a_0=0$ then $\Theta(\xi)=-\beta b_0f_1(\xi)\ne0$ gives $A_1(\xi)=f_1(\xi)\ne0$; similarly for $S_b$.
+\end{proof}
+
+\begin{theorem}\label{thm:lacunae}
+Assume \textup{(W)}, let $m\ge0$ and $l=m+1$. Every $\xi\in Z_l$ is not invariant. For $\xi\in Z_l$ put
+\[
+\begin{aligned}
+u&=\min\bigl(S_a(\xi)\cap[l,\infty)\bigr)-l,&\qquad t&=l-\max\bigl(S_a(\xi)\cap[0,l]\bigr),\\
+u'&=\min\bigl(S_b(\xi)\cap[l,\infty)\bigr)-l,&\qquad t'&=l-\max\bigl(S_b(\xi)\cap[0,l]\bigr),
+\end{aligned}
+\]
+which are positive integers. Let $\Delta_f$ be the convex hull of $\R^2_{\ge0}$, the points $(0,u)$ and $(\min(t\delta,\alpha-\beta+t'\delta),0)$, and, if $t'\ge2$, the point $(\alpha-\beta+\delta,u'+1)$; let $\Delta_g$ be the convex hull of $\R^2_{\ge0}$, the points $(0,u')$ and $(\min(t'\delta,\beta-\alpha+t\delta),0)$, and, if $t\ge2$, the point $(\beta-\alpha+\delta,u+1)$. Then $\ell_\xi=\mathcal N(\Delta_f,\Delta_g)\ge1$, and
+\[
+\deg X_m=\frac{(\alpha+l\delta)(\beta+l\delta)}{\alpha\beta}-\sum_{\xi\in Z_l}\frac{\mathcal N(\Delta_f,\Delta_g)}{\varepsilon_\xi}.
+\]
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:top}(a), condition \textup{(T)} holds with $c_1=c_2=1$, so Proposition~\ref{prop:bezout} applies, and it remains to compute $\ell_\xi$. By Lemma~\ref{lem:orders}(a) every $\xi\in Z_l$ is not invariant, so by Lemma~\ref{lem:orders}(b) the four numbers are finite; they are positive because $l\notin S_a\cup S_b$ and $S_a\cap[0,l]$ and $S_b\cap[0,l]$ contain $0$ or $1$.
+
+Suppose $a_0=1$; the case $a_0=0$ is the same with the coordinate $a$ at $b=1$. Put $y=b-b_0$, $f(Z,y)=F^h(Z,1,b_0+y)$ and $g(Z,y)=G^h(Z,1,b_0+y)$, and write $U=u_0+\sum_{s=1}^l(u_{A,s}A_{l-s}+u_{B,s}B_{l-s})$ with generic coefficients. Then $f$ is the sum of $A_l(1,b_0+y)$, of the $u_{A,s}Z^{s\delta}A_{l-s}(1,b_0+y)$ and $u_{B,s}Z^{\alpha-\beta+s\delta}B_{l-s}(1,b_0+y)$, and of $u_0Z^{W_A}$, and all these exponents of $Z$ are positive because $\alpha-\beta+\delta>0$. The lowest term in $y$ of a polynomial $J(1,b_0+y)$ is a nonzero multiple of $y^{\ord_\xi J}$. By Lemma~\ref{lem:orders}(b),
+\[
+\ord_\xi A_{l-s}=\begin{cases}u+s,&0\le s<t,\\0,&s=t,\end{cases}\qquad
+\ord_\xi B_{l-s}=\begin{cases}u'+s,&0\le s<t',\\0,&s=t'.\end{cases}
+\]
+So the support of $f$ contains $(0,u)$, $(t\delta,0)$, $(\alpha-\beta+t'\delta,0)$ and, if $t'\ge2$, $(\alpha-\beta+\delta,u'+1)$; for generic $U$ the coefficients there are nonzero, the first being the leading coefficient of $A_l$ at $\xi$ and the others nonconstant linear forms in the coefficients of $U$. Every other term of $f$ lies at a point of the form $v+w$ with $v$ one of these points and $w\in\R^2_{\ge0}\setminus\{0\}$: the points $(s\delta,u+s)$, $1\le s<t$, are $(0,u)+s(\delta,1)$; the points $(\alpha-\beta+s\delta,u'+s)$, $2\le s<t'$, are $(\alpha-\beta+\delta,u'+1)+(s-1)(\delta,1)$; the terms from $A_{l-s}$ with $s>t$, from $B_{l-s}$ with $s>t'$, and $Z^{W_A}$ have larger $e$ than one of the two points on the axis; and the higher terms in $y$ lie above the lowest point of their column. Hence $\Delta(f)=\Delta_f$, and for each bounded edge $E$ of $\Delta_f$ the initial form $\inn_{\sigma(E)}(f)$ consists of the terms at those of the listed points that lie on $E$. The same holds for $g$ and $\Delta_g$.
+
+Let $E$ be a bounded edge of $\Delta_f$ and $\sigma=\sigma(E)$. If $\inn_\sigma(g)$ is a single term, it has no zero in the torus. Otherwise it consists of the terms of $g$ on an edge of $\Delta_g$ with the same $\sigma$, and the coefficient at the end with larger $e$ is a nonconstant linear form in the coefficients of $V$. Both initial forms are weighted homogeneous for the weights $(h_0,w_0)$ of $(Z,y)$, where $\sigma=w_0/h_0$ in lowest terms. For fixed $U$, the zeros of $\inn_\sigma(f)$ in the torus therefore form finitely many curves $y^{h_0}=\theta Z^{w_0}$, and $\inn_\sigma(g)$ vanishes at a point of such a curve only if it vanishes on the whole curve, which is a nontrivial linear condition on the coefficients of $V$. So for generic $(U,V)$ the assumption of Lemma~\ref{lem:newton} holds; moreover $f(0,y)$, $f(Z,0)$, $g(0,y)$, $g(Z,0)$ are nonzero, and $f(0,0)=g(0,0)=0$ because $u,u'\ge1$. Lemma~\ref{lem:newton} gives $\ell_\xi=\mathcal N(\Delta_f,\Delta_g)$, which is at least one since both polygons avoid the origin.
+\end{proof}
+
+\begin{corollary}\label{cor:qp}
+Assume \textup{(W)}.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $\deg X_m\le(\alpha+(m+1)\delta)(\beta+(m+1)\delta)/(\alpha\beta)$, with equality if and only if $A_{m+1}$ and $B_{m+1}$ have no common zero in $K^2$ other than $0$.
+\item Suppose that there are a finite set $\Sigma\subset\PP(\alpha,\beta)$ and an $l_0$ with $Z_l\subseteq\Sigma$ for all $l\ge l_0$, and that $S_a(\xi)$ and $S_b(\xi)$ are eventually periodic for every $\xi\in\Sigma$ that is not invariant. Then there are $T\ge1$ and $\kappa_0,\dots,\kappa_{T-1}\in\Q$ such that for all large $m$
+\[
+\deg X_m=\frac{\delta^2}{\alpha\beta}\,m^2+\frac{\delta(2\delta+\alpha+\beta)}{\alpha\beta}\,m+\kappa_{m\bmod T}.
+\]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) follows from Theorem~\ref{thm:lacunae}, since every term of the sum is positive. (ii) For $\xi\in\Sigma$ not invariant, $S_a(\xi)$ and $S_b(\xi)$ are infinite and eventually periodic, so their gaps are bounded, and for large $l$ the condition $l\notin S_a(\xi)\cup S_b(\xi)$ and the four numbers $u,t,u',t'$ depend only on $l$ modulo a common period. Invariant points never lie in $Z_l$. Hence $\sum_{\xi\in Z_l}\ell_\xi/\varepsilon_\xi$ is an eventually periodic function of $l$, and the formula follows by expanding the weighted B\'ezout number.
+\end{proof}
+
+For $F_{p,q}$ with $p,q\ge2$, condition (W) holds, the point $[1:0]$ is not invariant, and by Lemma~\ref{lem:extreme} its Taylor supports are $(p+1)\Z_{\ge0}$ and $1+(p+1)\Z_{\ge0}$; Theorem~\ref{thm:lacunae} then gives $\Delta_f$ and $\Delta_g$ with the single edges of Section~\ref{sec:local} and returns Proposition~\ref{prop:local}. The next example shows that the Taylor supports can be lacunary at a point that is not fixed by any linear symmetry of the system.
+
+\begin{example}\label{ex:lemn}
+Let $f_1=a^2+b^2$ and $f_2=-ab$, so $\alpha=\beta=\delta=1$ and $\Theta=-b(2a^2+b^2)$. The point $[1:0]$ is invariant with $\lambda=1$, and the points $[1:\pm\mathrm{i}\sqrt2]$ are invariant with $\lambda=-1$; by the proof of Lemma~\ref{lem:orders}(a), no $A_l$ vanishes at $[1:0]$ and no $B_l$ vanishes at $[1:\mathrm{i}\sqrt2]$, so $A_l\ne0\ne B_l$ and (W) holds. Let $x(t)=(a(t),b(t))$ be the formal solution through $(0,1)$. The polynomial $H=b^2(2a^2+b^2)$ satisfies $D(H)=0$, so $H(x(t))=1$. Put $y(t)=\bigl(-\mathrm{i}\,a(\mathrm{i}t),\,b(\mathrm{i}t)^{-1}\bigr)$. Then
+\[
+y_1'=a(\mathrm{i}t)^2+b(\mathrm{i}t)^2=y_1^2+y_2^2,\qquad y_2'=\mathrm{i}\,a(\mathrm{i}t)/b(\mathrm{i}t)=-y_1y_2,
+\]
+where the first equality uses $2a^2+b^2=b^{-2}$ along $x$; as $y(0)=(0,1)$, we get $y=x$. Comparing coefficients in $a(t)=-\mathrm{i}\,a(\mathrm{i}t)$ shows that the Taylor coefficient of $t^k$ in $a$ vanishes unless $k\equiv1\pmod4$, and the solution $(-a(-t),b(-t))$ shows that $b$ is even. So $\xi_0=[0:1]$ lies in $Z_l$ for every $l\equiv3\pmod4$, and by Corollary~\ref{cor:qp}(i)
+\[
+\deg X_m\le(m+2)^2-1\qquad\text{for } m\equiv2\pmod4 .
+\]
+If $S_a(\xi_0)=1+4\Z_{\ge0}$ and $S_b(\xi_0)=2\Z_{\ge0}$, which holds for all indices up to $40$ by direct computation, then for $l\equiv3\pmod4$ the four numbers are $u=2$, $t=2$, $u'=1$, $t'=1$, so that $\Delta_f$ has the edge from $(0,2)$ to $(1,0)$, $\Delta_g$ the edge from $(0,1)$ to $(1,0)$, and $\ell_{\xi_0}=2\cdot\frac12=1$. If moreover $\xi_0$ is the only point at infinity for every $l$, then $\deg X_m=(m+2)^2-\ind{m\equiv2\ (4)}$; the values computed directly for $m\le24$ agree with this (Figure~\ref{fig:q7}, left).
+\end{example}
+
+\begin{remark}\label{rem:lower}
+The proofs of Lemma~\ref{lem:top}(a) and Proposition~\ref{prop:bezout} use only the components of top weight. If $f=f^\natural+f^\flat$, where $f^\natural$ satisfies the weight conditions of (W) and every term of $f^\flat_1$ and $f^\flat_2$ has weight below $\alpha+\delta$ and $\beta+\delta$ respectively, and if the iterates of $a$ and $b$ under $D^\natural=f^\natural_1\partial_a+f^\natural_2\partial_b$ do not vanish, then the components of top weight of $D^l(a)$ and $D^l(b)$ are those of $(D^\natural)^l(a)$ and $(D^\natural)^l(b)$, and
+\[
+\deg X_m(f)=\frac{(\alpha+l\delta)(\beta+l\delta)}{\alpha\beta}-\sum_{\xi\in Z_l(f^\natural)}\frac{\ell_\xi(f)}{\varepsilon_\xi},\qquad\ell_\xi(f)\ge1 .
+\]
+So the points at infinity depend only on the weighted leading part, and $\deg X_m(f)=\deg X_m(f^\natural)$ whenever $Z_l(f^\natural)$ is empty, but the local terms depend on the whole system. For $x_1'=x_2^2$, $x_2'=x_1^3+x_1$, a perturbation of $F_3$ by a term of lower weight, the degrees computed for $m\le36$ exceed those of $F_3$ by one when $m\equiv2\pmod4$ and agree otherwise, whereas $x_1'=x_2^2+1$, $x_2'=x_1^3$ and $x_1'=x_2^2+x_1$, $x_2'=x_1^3$ gave the degrees of $F_3$ in the same range.
+\end{remark}
+
+\subsection{A family with a moving onset}\label{sec:q7fam}
+
+For $c\in K$ and an integer $j\ge0$ let $(c)_j=c(c+1)\cdots(c+j-1)$, so that $(c)_j\ne0$ for all $j$ when $c\notin\{0,-1,-2,\dots\}$, and $(c)_j\ne0$ exactly for $j\le k$ when $c=-k$.
+
+\begin{proposition}\label{prop:family}
+For the system $x_1'=x_1^2$, $x_2'=c\,x_1x_2$,
+\[
+\deg X_m=\begin{cases}2m+3,& c\notin\{0,-1,-2,\dots\},\\ m+2+\min(m+1,k),& c=-k,\ k\in\Z_{\ge0}.\end{cases}
+\]
+For $c=-k$ with $k\ge2$, the sequence $\deg X_m$ agrees with $m+k+2$ for $m\ge k-1$ and is not given by a quasi-polynomial for all $m\ge0$.
+\end{proposition}
+
+\begin{proof}
+Here $D=a^2\partial_a+c\,ab\,\partial_b$, and induction gives $A_j=j!\,a^{j+1}$ and $B_j=(c)_j\,a^jb$, since $D(a^jb)=(j+c)a^{j+1}b$. Let $\kappa=\min(m,k)$, with $\kappa=m$ if $c\notin\{0,-1,\dots\}$, and $l=m+1$. Every element of $V_m$ has the form $P(a)+Q(a)b$, and for $(U,V)$ generic the polynomials of Lemma~\ref{lem:degcount} are $F=P_1+Q_1b$ and $G=P_2+Q_2b$ with $\deg P_1=l+1$, $\deg P_2\le l$, $Q_1$ a generic polynomial of degree $\kappa$, and $Q_2=(c)_la^l+Q_2^\flat$ with $Q_2^\flat$ generic of degree $\kappa$. Thus $\deg Q_2=l$ if $(c)_l\ne0$ and $\deg Q_2=k$ otherwise. For generic coefficients $Q_1$ is coprime to $P_1$ and to $Q_2$.\footnote{Both conditions are open, and they hold when $Q_1$ is a nonzero constant.}
+
+Put $R=P_1Q_2-P_2Q_1$; then $R=Q_2F-Q_1G$ lies in $(F,G)$. At a common zero of $F$ and $G$ the polynomial $Q_1$ does not vanish, since otherwise $P_1=F-Q_1b$ would vanish there too, against the coprimality of $P_1$ and $Q_1$. So $Q_1$ is a unit in the finite-dimensional algebra $A=K[a,b]/(F,G)$, and in $A$ we have $b=-P_1/Q_1$ and $0=Q_1G=-R$. Hence $A\cong K[a]_{Q_1}/(R)$, and this is $K[a]/(R)$ because $R\equiv P_1Q_2$ modulo $Q_1$ is coprime to $Q_1$. By Lemma~\ref{lem:degcount}, $\deg X_m=\deg R$. Now $\deg(P_1Q_2)=m+2+\deg Q_2$ and $\deg(P_2Q_1)\le m+1+\kappa<m+2+\deg Q_2$, so $\deg R=m+2+\deg Q_2$. If $(c)_l\ne0$ this is $2m+3$; this covers $c\notin\{0,-1,\dots\}$ and $c=-k$ with $k\ge m+1$, where $\min(m+1,k)=m+1$. If $c=-k$ with $k\le m$ it is $m+2+k$.
+
+For the last statement, a quasi-polynomial of period $T$ equal to $\deg X_m$ for all $m\ge0$ would be, on the residue class of $0$ modulo $T$, a polynomial equal to $m+k+2$ for infinitely many $m$, hence equal to $k+2$ at $m=0$, whereas $\deg X_0=3$.
+\end{proof}
+
+For $c\notin\{0,-1,\dots\}$ the value $2m+3$ also follows from Proposition~\ref{prop:bezout} and Lemma~\ref{lem:newton}: the only point at infinity is $[0:1]$, and there $\Delta(f)$ has vertices $(0,l+1)$, $(1,l-1)$, $(l,0)$ and $\Delta(g)$ is the triangle under the edge from $(0,l)$ to $(l,0)$, so that $\ell=2\cdot\frac l2+(l-1)l=l^2$ and $\deg X_m=(l+1)^2-l^2$ (Figure~\ref{fig:q7}, middle). For $c=-k$ and $m\ge k$ we have $B_{m+1}=0$, and the generic linear section escapes to infinity along a whole component.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.315\textwidth]{figures/lacunae.pdf}\hfill
+\includegraphics[width=0.315\textwidth]{figures/family_newton.pdf}\hfill
+\includegraphics[width=0.315\textwidth]{figures/family_degrees.pdf}
+\caption{Left: the Taylor supports at $\xi_0=[0:1]$ in Example~\ref{ex:lemn}, for indices $i\le20$; filled dots mark $A_i(\xi_0)\ne0$ (top row) and $B_i(\xi_0)\ne0$ (bottom row), and the vertical lines mark $i\equiv3\pmod4$, where both vanish. Middle: Newton polygons at $[0:1]$ for $x_1'=x_1^2$, $x_2'=c\,x_1x_2$ with $c\notin\{0,-1,\dots\}$ and $m=5$; the grey dots are the lowest points of the terms common to $f$ and $g$, the circle comes from $A_6$ and the square from $B_6$, the solid line bounds $\Delta(f)$ and the dashed line $\Delta(g)$, and $\mathcal N=2\cdot3+5\cdot6=36$. Right: $\deg X_m$ for $c=-6$ (dots) against $2m+3$ (dashed), from Proposition~\ref{prop:family}.}
+\label{fig:q7}
+\end{figure}
+
+\begin{proof}[Proof of Theorems~\ref{thm:wh} and~\ref{thm:q7}]
+Theorem~\ref{thm:wh} is Theorem~\ref{thm:lacunae} together with Corollary~\ref{cor:qp}. Theorem~\ref{thm:q7}(a) is Theorem~\ref{thm:bound}, and Theorem~\ref{thm:q7}(b) is Proposition~\ref{prop:family}.
+\end{proof}
+
+\subsection{What remains}\label{sec:q7open}
+
+\begin{remark}\label{rem:open}
+For planar weighted homogeneous systems satisfying (W), Theorem~\ref{thm:lacunae} reduces Question~7 to the eventual quasi-polynomiality of $\sum_{\xi\in Z_{m+1}}\ell_\xi/\varepsilon_\xi$, and Corollary~\ref{cor:qp}(ii) proves it under the following hypothesis, which is the precise statement that remains open:
+\begin{itemize}[leftmargin=2.5em]
+\item[(H)] only finitely many points of $\PP(\alpha,\beta)$ lie in $Z_l$ for infinitely many $l$, from some $l$ on every $Z_l$ consists of such points, and the Taylor supports of each of them are eventually periodic.
+\end{itemize}
+For a single point, the eventual periodicity of $\{i:A_i(\xi)=0\}$ is a question of Skolem type. For sequences satisfying a linear recurrence the zero set is eventually periodic by the Skolem--Mahler--Lech theorem \cite{Lech53}, but the sequences $A_i(\xi)$, which are Taylor coefficients of solutions of a nonlinear system, need not satisfy one. In the examples we know the vanishing is explained by a symmetry of the solution: the stabiliser of an axis point for $F_{p,q}$, and the substitution $t\mapsto\mathrm{i}t$ of Example~\ref{ex:lemn}. For systems that are not weighted homogeneous beyond Remark~\ref{rem:lower}, and for $n\ge3$ beyond Theorem~\ref{thm:bound}, we have no general statement. Hilbert-polynomial arguments for the prolongations themselves do not help directly: $X_m\cong\A^n$ for every $m$, so the differential dimension polynomial of $x'=f(x)$ is the constant $n$ and does not see the degree, which depends on the embedding of $X_m$ by jet coordinates.
+\end{remark}
+
+\begin{remark}\label{rem:search}
+We tested (H) by computer. The degrees were computed modulo a large prime as the number of common zeros of two random members of the linear systems of Lemma~\ref{lem:degcount}, through a resultant, and the sets $Z_l$ through greatest common divisors. For about $20\,500$ weighted homogeneous planar systems with coprime components and integer coefficients of absolute value at most $3$, in six classes of weights and shifts, the set of $l\le40$ with $Z_l\ne\emptyset$ was in every case finite or, from $l=9$ on, a union of residue classes modulo $3$, $4$ or $6$. For a random sample of $34$ of these systems, $\deg X_m$ for $m\le30$ is a quadratic quasi-polynomial of period $1$ or $3$ from $m=6$ on. For $x_1'=x_1^2+x_2^2$, $x_2'=x_1^2$ one has $Z_2\ne\emptyset$, $\deg X_1=8$, and $\deg X_m=(m+2)^2$ for all other $m\le30$. No counterexample to Question~7 appeared.
+\end{remark}
+
+\section*{Declarations}
+
+\subsection*{Data availability}
+No data were generated or analysed. The source of this paper and the programs that recompute the degrees of $X_m$, compare them with Theorem~\ref{thm:main}, test Theorem~\ref{thm:gcd} and carry out the computations of Section~\ref{sec:q7} (Remark~\ref{rem:search}) are in the repository \url{https://github.com/anaxia-research/prolongation-degrees}. No proof in the paper depends on a computation.
+
+\subsection*{Funding}
+No funding was received for conducting this study.
+
+\subsection*{Conflict of interest}
+The author has no conflicts of interest to declare that are relevant to the content of this article.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{BhaBSD} D.~Bhattacharjee, \emph{The $p$-primary part of the Tate--Shafarevich group in ranks three to six: paper, data and certificates}, version 1.0.2, Zenodo, 2026. \doi{10.5281/zenodo.23933270}
+
+\bibitem{BhaLehmer} D.~Bhattacharjee, \emph{A sixteen-prime-factor bound for Lehmer's totient problem and exact prime-completion criteria}, version 1.11.0, Zenodo, 2026. \doi{10.5281/zenodo.23795673}
+
+\bibitem{BhaClass} D.~Bhattacharjee, \emph{Split primes and the exponent of imaginary quadratic class groups: paper, certification script and data}, version 1.0.0, Zenodo, 2026. \doi{10.5281/zenodo.24093928}
+
+\bibitem{BH98} W.~Bruns and J.~Herzog, \emph{Cohen--Macaulay Rings}, revised ed., Cambridge Studies in Advanced Mathematics \textbf{39}, Cambridge University Press, Cambridge, 1998. \doi{10.1017/CBO9780511608681}
+
+\bibitem{CA00} E.~Casas-Alvero, \emph{Singularities of Plane Curves}, London Mathematical Society Lecture Note Series \textbf{276}, Cambridge University Press, Cambridge, 2000. \doi{10.1017/CBO9780511569326}
+
+\bibitem{Dol82} I.~Dolgachev, \emph{Weighted projective varieties}, in: Group Actions and Vector Fields, Lecture Notes in Mathematics \textbf{956}, Springer, Berlin, 1982, 34--71. \doi{10.1007/BFb0101508}
+
+\bibitem{EGL12} D.~E.~Edmunds, P.~Gurka and J.~Lang, \emph{Properties of generalized trigonometric functions}, J. Approx. Theory \textbf{164} (2012), 47--56. \doi{10.1016/j.jat.2011.09.004}
+
+\bibitem{Fisk} S.~Fisk, \emph{Polynomials, roots, and interlacing}, preprint, 2006. \href{https://arxiv.org/abs/math/0612833}{arXiv:math/0612833}
+
+\bibitem{Ful98} W.~Fulton, \emph{Intersection Theory}, 2nd ed., Springer, New York, 1998. \doi{10.1007/978-1-4612-1700-8}
+
+\bibitem{Har92} J.~Harris, \emph{Algebraic Geometry: A First Course}, Graduate Texts in Mathematics \textbf{133}, Springer, New York, 1992. \doi{10.1007/978-1-4757-2189-8}
+
+\bibitem{Lan26} L.~Lanciano, \emph{Degrees and directional defects of embedded algebraic vector bundles}, preprint, 2026. \href{https://arxiv.org/abs/2609.27047}{arXiv:2609.27047}
+
+\bibitem{Lech53} C.~Lech, \emph{A note on recurring series}, Ark. Mat. \textbf{2} (1953), 417--421. \doi{10.1007/BF02590997}
+
+\bibitem{Pog25} G.~Pogudin, \emph{Some open problems in differential algebra}, 24 January 2025. \url{https://www.lix.polytechnique.fr/Labo/Gleb.POGUDIN/files/da_problems.pdf}
+
+\bibitem{Pud26} M.~Puddu, \emph{On the geometric degree of the prolongation varieties of the differential system $x_1'=x_2^2$, $x_2'=x_1^2$}, preprint, 2026, version~2 of 24 November 2026. \href{https://arxiv.org/abs/2611.06638}{arXiv:2611.06638}
+
+\bibitem{Ritt} J.~F.~Ritt, \emph{Differential Algebra}, American Mathematical Society Colloquium Publications \textbf{33}, American Mathematical Society, New York, 1950. \doi{10.1090/coll/033}
+
+\bibitem{vL25} B.~S.~van Lith, \emph{Derivative polynomials and infinite series for squigonometric functions}, preprint, 2025. \href{https://arxiv.org/abs/2503.19624}{arXiv:2503.19624}
+
+
+\end{thebibliography}
+\endgroup
+
+\end{document}
